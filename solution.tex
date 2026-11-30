@@ -350,7 +350,7 @@ Using the estimated $v_{j,i}$ which is the loading of portfolio $j$
 on principal component $i$, I constructed the PC portfolios as follows:
 \[
 PC_{i,t}=\sum_{j=1}^{25}v_{j,PCi}xR_{j,t},\qquad i=1,2,3
-\]  
+\]
 
 Then, I normalized the PC portfolio returns to the volatility of the market factor $Mkt-RF$ as follows:
 \[
@@ -359,58 +359,70 @@ PC_{i,t}^{*}
 PC_{i,t}
 \frac{\sigma_{{Mkt-RF}}}{\sigma_{PC_i}},
 \qquad i=1,2,3.
-\] 
+\]
 
 Then, for each normalized PC portfolio, I ran the following regressions and obtain the results in the tables below:
-\[
-PC_{i,t}^{*}=\alpha_i+\beta_{Mkt-RF,i}(Mkt-RF)_t+\epsilon_{i,t},\qquad i=1,2,3
-\]      
-\[
-PC_{i,t}^{*}=\alpha_i+\beta_{Mkt-RF,i}(Mkt-RF)_t+\beta_{SMB,i}SMB_t+\beta_{HML,i}HML_t+\epsilon_{i,t},\qquad i=1,2,3
-\]      
+\begin{align*}
+PC_{i,t}^{*}
+ &= \alpha_i+\beta_{Mkt-RF,i}(Mkt-RF)_t+\epsilon_{i,t},
+ && i=1,2,3,\\[4pt]
+PC_{i,t}^{*}
+ &= \alpha_i+\beta_{Mkt-RF,i}(Mkt-RF)_t
+    +\beta_{SMB,i}SMB_t+\beta_{HML,i}HML_t+\epsilon_{i,t},
+ && i=1,2,3.
+\end{align*}
 
+\par\addvspace{0.8\baselineskip}
+\noindent
 \begin{minipage}{\linewidth}
 \centering
-\textbf{PC Portfolio Returns on the Market Factor}\par\medskip
+\textbf{PC Portfolio Returns on the Market Factor}\par\vspace{0.6\baselineskip}
+\setlength{\tabcolsep}{12pt}
 \begin{tabular}{lrrr}
 \toprule
 Term & PC1 & PC2 & PC3 \\
 \midrule
 $\alpha$ & 0.000331 & 0.003313 & 0.000439 \\
  & (0.652) & (2.388) & (0.359) \\
+\addlinespace
 Mkt--RF & 0.928011 & 0.203683 & 0.099378 \\
  & (34.693) & (4.428) & (0.897) \\
+\addlinespace
 Adjusted $R^2$ & 0.8611 & 0.0407 & 0.0091 \\
 \bottomrule
 \end{tabular}
-\par\smallskip
+\par\vspace{0.6\baselineskip}
 {\footnotesize\raggedright\textit{Notes.} Sample: 192607--202609 ($T=1203$). Returns are in decimals. PC portfolio returns use non-demeaned excess returns and are scaled to market volatility. Parentheses contain Bartlett Newey--West $t$-statistics with automatic lag selection and no prewhitening. Lags for PC1--PC3: 0, 3, 8.\par}
-\end{minipage}
+\end{minipage}\par
 
+\addvspace{1.25\baselineskip}
+\noindent
 \begin{minipage}{\linewidth}
 \centering
-\textbf{PC Portfolio Returns on the Fama--French Three Factors}\par\medskip
+\textbf{PC Portfolio Returns on the Fama--French Three Factors}\par\vspace{0.6\baselineskip}
+\setlength{\tabcolsep}{12pt}
 \begin{tabular}{lrrr}
 \toprule
 Term & PC1 & PC2 & PC3 \\
 \midrule
 $\alpha$ & -0.000573 & 0.002663 & 0.002584 \\
  & (-3.387) & (3.603) & (3.328) \\
+\addlinespace
 Mkt--RF & 0.787063 & 0.389836 & 0.163680 \\
  & (116.325) & (10.965) & (3.312) \\
+\addlinespace
 SMB & 0.507340 & -1.332728 & 0.390878 \\
  & (24.251) & (-15.942) & (2.927) \\
+\addlinespace
 HML & 0.301353 & 0.437323 & -0.921961 \\
  & (16.419) & (5.295) & (-6.924) \\
+\addlinespace
 Adjusted $R^2$ & 0.9883 & 0.6582 & 0.4031 \\
 \bottomrule
 \end{tabular}
-\par\smallskip
+\par\vspace{0.6\baselineskip}
 {\footnotesize\raggedright\textit{Notes.} Sample: 192607--202609 ($T=1203$). Returns are in decimals. PC portfolio returns use non-demeaned excess returns and are scaled to market volatility. Parentheses contain Bartlett Newey--West $t$-statistics with automatic lag selection and no prewhitening. Lags for PC1--PC3: 11, 3, 5.\par}
-\end{minipage}
-
-
-
+\end{minipage}\par
 
 \section*{Question 2}
 \subsection*{2 (a)}

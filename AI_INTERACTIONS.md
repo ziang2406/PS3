@@ -55,3 +55,17 @@
 - Substantive suggestions — None. Sign orientation and the raw-return projection came from the updated student specification.
 - Assistance category — Empirical implementation and formatting.
 - Grouped follow-ups — None.
+
+## Q1(e) — LaTeX layout
+
+> [$tp](</Users/giangnguyenhoang/PhD_OSU/AP_Fall 26/PS3/.agents/skills/tp/SKILL.md>) edit the latex for question 1e to make the tables and the tex spaced out nicely
+
+- Purpose — Improve spacing in the Q1(e) LaTeX and rendered PDF.
+- Pre-interaction commit — `5d73b9e8b8432ec806e3450171fdafe00cc2c7be`.
+- Assistance — Aligned the regression equations, widened table columns, added space between coefficient groups and around table headings and notes, and rebuilt the PDF. Verified both tables appear together and the build log contains no overfull boxes.
+- Files inspected — `.agents/skills/tp/SKILL.md`, `AI_INTERACTIONS.md`, `solution.tex`, and the rebuilt `solution.pdf`. The policy text was available from earlier in the workspace conversation.
+- Files directly modified — `solution.tex`, `solution.pdf`, and `AI_INTERACTIONS.md`.
+- Errors, omissions, or ambiguities — None identified.
+- Substantive suggestions — None. The prose, regression terms, estimates, and notes were preserved.
+- Assistance category — Formatting.
+- Grouped follow-ups — None.
