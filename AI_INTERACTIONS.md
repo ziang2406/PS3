@@ -69,3 +69,17 @@
 - Substantive suggestions — None. The prose, regression terms, estimates, and notes were preserved.
 - Assistance category — Formatting.
 - Grouped follow-ups — None.
+
+## Q1(e) — Review of PC2 hedging interpretation
+
+> [$tp](</Users/giangnguyenhoang/PhD_OSU/AP_Fall 26/PS3/.agents/skills/tp/SKILL.md>) for question 1e, using the implication of 1d, it seems like PC2 is similar to the idea of the hedging portfolio with significant, non-zero alpha. I want to confirm if the heding portfolio is PC2 or should it be PC2 - \beta\*xRm?
+
+- Purpose — Check the student's interpretation of PC2 using Q1(d).
+- Pre-interaction commit — `6a56cc9df5a98e9d7d5bdb0a66357e61ae8b49da`.
+- Assistance — Explained that subtracting PC2's market-only beta times the market excess return removes the fitted market exposure while keeping the intercept. Distinguished the hedged PC2 strategy from the demeaned OLS residual and from a proven optimal hedge.
+- Files inspected — `.agents/skills/tp/SKILL.md`, `solution.tex`, `figures/1e_market.tex`, and `AI_INTERACTIONS.md`.
+- Files directly modified — `AI_INTERACTIONS.md`.
+- Errors, omissions, or ambiguities — Raw PC2 retains estimated market exposure. Its significant market-only alpha does not establish that it is the optimal hedge.
+- Substantive suggestions — Use the market-only slope when identifying the Q1(d) analogue. No changes to the solution or empirical specification.
+- Assistance category — Economic reasoning review.
+- Grouped follow-ups — None.
