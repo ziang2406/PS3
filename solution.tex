@@ -337,22 +337,22 @@ M^*_{t+1}=E_t[M^*][a_t-(1-\pi_{H,t})xR_{m,t+1}-\pi_{H,t}xR^H_{t+1}].
 This result provides the justification for the reduced-form multifactor model.
 
 \subsection*{1 (e)}
-I converted all returns to decimals and constructed the \(T\times 25\) excess-return matrix \(X\), whose \((t,j)\)-th element is
+I convert all returns to decimals and construct the \(T\times 25\) excess-return matrix \(X\), whose \((t,j)\)-th element is
 \[
 xR_{j,t}=R_{j,t}-RF_t,
 \qquad j=1,\ldots,25.
 \]
 
-I then used \texttt{prcomp} with \texttt{center = TRUE} and
+I then use \texttt{prcomp} with \texttt{center = TRUE} and
 \texttt{scale. = FALSE} to estimate the principal-component loading
 vectors from the covariance matrix of the demeaned excess returns.
 Using the estimated $v_{j,i}$ which is the loading of portfolio $j$
-on principal component $i$, I constructed the PC portfolios as follows:
+on principal component $i$, I construct the PC portfolios as follows:
 \[
 PC_{i,t}=\sum_{j=1}^{25}v_{j,PCi}xR_{j,t},\qquad i=1,2,3
 \]
 
-Then, I normalized the PC portfolio returns to the volatility of the market factor $Mkt-RF$ as follows:
+Then, I normalize the PC portfolio returns to the volatility of the market factor $Mkt-RF$ as follows:
 \[
 PC_{i,t}^{*}
 =
@@ -361,7 +361,7 @@ PC_{i,t}
 \qquad i=1,2,3.
 \]
 
-Then, for each normalized PC portfolio, I ran the following regressions and obtain the results in the tables below:
+Then, for each normalized PC portfolio, I run the following regressions and obtain the results in the tables below:
 \begin{align*}
 PC_{i,t}^{*}
  &= \alpha_i+\beta_{Mkt-RF,i}(Mkt-RF)_t+\epsilon_{i,t},
@@ -423,6 +423,33 @@ Adjusted $R^2$ & 0.9883 & 0.6582 & 0.4031 \\
 \par\vspace{0.6\baselineskip}
 {\footnotesize\raggedright\textit{Notes.} Sample: 192607--202609 ($T=1203$). Returns are in decimals. PC portfolio returns use non-demeaned excess returns and are scaled to market volatility. Parentheses contain Bartlett Newey--West $t$-statistics with automatic lag selection and no prewhitening. Lags for PC1--PC3: 11, 3, 5.\par}
 \end{minipage}\par
+
+
+Based on the regression results, we can see that the market factor explains 
+a large portion of the variation in PC1 returns, as indicated by the high 
+adjusted $R^2$ value of 86.11\% and insignificant alpha. However, the market 
+factor has a much lower explanatory power for PC2 and PC3. For PC2, its alpha 
+is significant at the 5\% level, suggesting that its market-hedged component
+contains positive expected returns.  By the result of part (d), 
+this implies that $PC_{2}^{*} - \widehat{\beta}_{Mkt-RF}xR_{m}$ 
+is a market-orthogonal hedging portfolio that can be used to improve the 
+Sharpe ratio of the market portfolio and that the market is not mean-variance 
+efficient. For PC3, while its alpha is insignificant, its adjusted $R^2$ is 
+only 0.91\%, sugggesting that the market factor fails to capture an important
+common return variation. The inclusion of Fama-French three factors in 
+the latter regression improves adjusted $R^2$ values of all three PCs 
+signifincantly, suggesting that size and value span a large portion of the common return 
+variation beyond the market factor. This reasoning provides a justification
+for the Fama-French three-factor model. However, the alphas of all three PCS are 
+significant at the 5\% level, suggesting that the FF3 fails to fully explain
+PC portfolios' average returns and that there exist limitations regarding 
+this motivation. Indeed, PCA is a statistical method that finds the 
+linear combinations of returns that explain the most variation in the data
+without providing structural risk-based explanations for value and size factors. 
+Furthermore, it seems like there is some circularity as the 25 portfolios are
+constructed based on size and value, which are then used to regress on SMB
+and HML. 
+
 
 \section*{Question 2}
 \subsection*{2 (a)}
