@@ -28,17 +28,30 @@ Plugging the constraint into the optimization problem, we have:
 \varpi_{\gamma,t}=\arg\max_{\varpi_t}\left[E_t[R_{o,t+1}+\varpi_t'xR_{t+1}]-0.5\cdot\gamma_t\operatorname{Var}_t[R_{o,t+1}+\varpi_t'xR_{t+1}]\right].
 \]
 Dropping constants that don't depend on $\varpi_t$, we rewrite the problem as:
-\begin{multline*}
-\varpi_{\gamma,t}=\arg\max_{\varpi_t}\bigl[E_t[\varpi_t'xR_{t+1}]
--0.5\gamma_t\operatorname{Var}_t[\varpi_t'xR_{t+1}]\\
--\gamma_t\varpi_t'\operatorname{Cov}_t(R_{o,t+1},xR_{t+1})\bigr].
-\end{multline*}
+\[
+\varpi_{\gamma,t}
+=\arg\max_{\varpi_t}
+\left\{
+E_t[\varpi_t'xR_{t+1}]
+-\frac{\gamma_t}{2}\operatorname{Var}_t(\varpi_t'xR_{t+1})
+-\gamma_t\varpi_t'\operatorname{Cov}_t(R_{o,t+1},xR_{t+1})
+\right\}.
+\]
 F.O.C w.r.t. $\varpi_t$ gives:
-\begin{align*}
-E_t[xR_{t+1}]-\gamma_t\bigl(\Sigma_{xR,t}\varpi_t+\operatorname{Cov}_t(R_{o,t+1},xR_{t+1})\bigr)&=0\\
-\Rightarrow\quad \varpi_{\gamma,t}&=(1/\gamma_t)\Sigma_{xR,t}^{-1}E_t[xR_{t+1}]
--\Sigma_{xR,t}^{-1}\operatorname{Cov}_t(R_{o,t+1},xR_{t+1}).
-\end{align*}
+\[
+\begin{gathered}
+E_t[xR_{t+1}]
+-\gamma_t\left(
+\Sigma_{xR,t}\varpi_t
++\operatorname{Cov}_t(R_{o,t+1},xR_{t+1})
+\right)=0,\\
+\Rightarrow\quad
+\varpi_{\gamma,t}
+=\frac{1}{\gamma_t}\Sigma_{xR,t}^{-1}E_t[xR_{t+1}]
+-\Sigma_{xR,t}^{-1}
+\operatorname{Cov}_t(R_{o,t+1},xR_{t+1}).
+\end{gathered}
+\]
 If a risk-free asset exists such that $R_{o,t+1}=R_{f,t}$, then $\operatorname{Cov}_t(R_{o,t+1},xR_{t+1})=0$ since $R_{f,t}$ is known at time $t$. As a result, the investor's optimal allocation simplifies to:
 \[
 \varpi_{\gamma,t}=(1/\gamma_t)\Sigma_{xR,t}^{-1}E_t[xR_{t+1}].
@@ -72,19 +85,36 @@ E_t[xR_{j,t+1}]=\gamma_t\operatorname{Cov}_t(R_{w,t+1},xR_{j,t+1})
 \quad \forall j=1,\ldots,J.
 \end{equation}
 Multiplying (2) with $\varpi_{m,t}'$, we have:
-\begin{align*}
-\varpi_{m,t}'E_t[xR_{t+1}]&=\gamma_t\varpi_{m,t}'\operatorname{Cov}_t(R_{w,t+1},xR_{t+1})\\
-\Rightarrow\quad E_t[\varpi_{m,t}'xR_{t+1}]&=\gamma_t\operatorname{Cov}_t(R_{w,t+1},\varpi_{m,t}'xR_{t+1})\\
-\Rightarrow\quad E_t[R_{w,t+1}-R_{o,t+1}]&=\gamma_t\operatorname{Cov}_t(R_{w,t+1},R_{w,t+1}-R_{o,t+1})
-\quad\text{by using the result of (1)}.
-\end{align*}
+\[
+\begin{gathered}
+\varpi_{m,t}'E_t[xR_{t+1}]
+=
+\gamma_t\varpi_{m,t}'
+\operatorname{Cov}_t(R_{w,t+1},xR_{t+1}),\\
+\Rightarrow\quad
+E_t[\varpi_{m,t}'xR_{t+1}]
+=
+\gamma_t\operatorname{Cov}_t
+(R_{w,t+1},\varpi_{m,t}'xR_{t+1})
+\end{gathered}
+\]
+
+Using the result from (1), we have:
+\[
+\begin{gathered}
+E_t[R_{w,t+1}-R_{o,t+1}]
+=
+\gamma_t\operatorname{Cov}_t
+(R_{w,t+1},R_{w,t+1}-R_{o,t+1})
+\end{gathered}
+\]
 \begin{equation}\tag{4}
 \Rightarrow\quad E_t[xR_{w,t+1}]=\gamma_t\bigl[\operatorname{Var}_t(R_{w,t+1})-\operatorname{Cov}_t(R_{w,t+1},R_{o,t+1})\bigr].
 \end{equation}
-We then proceed to choose a zero-beta baseline asset $R_o$, which is the unique solution to the following optimization problem:
+We then proceed to choose a zero-beta baseline asset $R_0$, which is the unique solution to the following optimization problem:
 \[
-\min_{w_{o,t}}\operatorname{Var}_t[R_{o,t+1}]=\operatorname{Var}_t[w_{o,t}'R_{t+1}]
-\qquad\text{s.t.}\quad w_{o,t}'\mathbf{1}=1,\quad \operatorname{Cov}_t[R_o,R_w]=0.
+\min_{w_{0,t}}\operatorname{Var}_t[R_{0,t+1}]=\operatorname{Var}_t[w_{0,t}'R_{t+1}]
+\qquad\text{s.t.}\quad w_{0,t}'\mathbf{1}=1,\quad \operatorname{Cov}_t[R_0 ,R_w]=0.
 \]
 As a result, (4) becomes:
 \[
@@ -116,18 +146,33 @@ Applying quotient rule, F.O.C w.r.t. $\varpi_t$ gives:
 -\frac{\varpi_t'E_t[xR_{t+1}]}{(\operatorname{Vol}_t[\varpi_t'xR_{t+1}])^3}\Sigma_{xR,t}\varpi_t=0.
 \]
 Evaluating the F.O.C at $\varpi_{\max,t}$ given that $xR_{\max,t+1}=\varpi_{\max,t}'xR_{t+1}$, we have:
-\begin{align*}
+
+\[
+\begin{gathered}
 E_t[xR_{t+1}]\operatorname{Var}_t(xR_{\max,t+1})
-&=E_t[xR_{\max,t+1}]\cdot\Sigma_{xR,t}\varpi_{\max,t}\\
+=E_t[xR_{\max,t+1}]\cdot\Sigma_{xR,t}\varpi_{\max,t}\\
 \Rightarrow\quad \varpi_{\max,t}
-&=\frac{\operatorname{Var}_t(xR_{\max,t+1})}{E_t[xR_{\max,t+1}]}\cdot\Sigma_{xR,t}^{-1}E_t[xR_{t+1}].
-\end{align*}
+=\frac{\operatorname{Var}_t(xR_{\max,t+1})}{E_t[xR_{\max,t+1}]}\cdot\Sigma_{xR,t}^{-1}E_t[xR_{t+1}].
+\end{gathered}
+\]
+
 Since there are infinitely positive scalings $\frac{\operatorname{Var}_t[xR_{\max,t+1}]}{E_t[xR_{\max,t+1}]}$, we impose normalization $\mathbf{1}'\varpi_{\max,t}=1$ and obtain:
-\begin{align*}
-\frac{\operatorname{Var}_t[xR_{\max,t+1}]}{E_t[xR_{\max,t+1}]}\mathbf{1}'\Sigma_{xR,t}^{-1}E_t[xR_{t+1}]&=1\\
-\Rightarrow\quad\frac{\operatorname{Var}_t[xR_{\max,t+1}]}{E_t[xR_{\max,t+1}]}&=
-\frac{1}{\mathbf{1}'\Sigma_{xR,t}^{-1}E_t[xR_{t+1}]}.
-\end{align*}
+\[
+\begin{gathered}
+\frac{\operatorname{Var}_t[xR_{\max,t+1}]}
+     {E_t[xR_{\max,t+1}]}
+\mathbf{1}'\Sigma_{xR,t}^{-1}E_t[xR_{t+1}]
+=1,\\
+\Rightarrow\quad
+\frac{\operatorname{Var}_t[xR_{\max,t+1}]}
+     {E_t[xR_{\max,t+1}]}
+=
+\frac{1}
+{\mathbf{1}'\Sigma_{xR,t}^{-1}E_t[xR_{t+1}]}.
+\end{gathered}
+\]
+
+
 As a result, the optimal allocation to the maximum Sharpe portfolio is:
 \begin{equation}\tag{1.7}
 \varpi_{\max,t}=\frac{\Sigma_{xR,t}^{-1}E_t[xR_{t+1}]}{\mathbf{1}'\Sigma_{xR,t}^{-1}E_t[xR_{t+1}]}.
@@ -152,13 +197,25 @@ Assuming $R_{o,t+1}=R_{f,t}$, the mean-variance allocation from Equation (1.3) g
 \[
 \varpi_{\gamma,t}=\frac{1}{\gamma_t}\cdot\Sigma_{xR,t}^{-1}E_t[xR_{t+1}].
 \]
-If the mean-variance investor holds exactly the maximum Sharpe ratio portfolio ($\varpi_{\gamma,t}=\varpi_{\max,t}$), we have:
-\begin{align*}
-\frac{1}{\gamma_t}\cdot\Sigma_{xR,t}^{-1}E_t[xR_{t+1}]
-&=\frac{\Sigma_{xR,t}^{-1}E_t[xR_{t+1}]}{\mathbf{1}'\Sigma_{xR,t}^{-1}E_t[xR_{t+1}]}\\
-\Rightarrow\quad\gamma_{\max,t}&=\mathbf{1}'\Sigma_{xR,t}^{-1}E_t[xR_{t+1}]\\
-&=\frac{E_t[xR_{\max}]}{\operatorname{Var}_t[xR_{\max}]}\quad\text{as a result of Equation 1.8}.
-\end{align*}
+If the mean-variance investor holds exactly the maximum Sharpe ratio portfolio ($\varpi_{\gamma,t}=\varpi_{\max,t}$), we have the following
+result using the results of Equation (1.8):
+
+\[
+\begin{gathered}
+\frac{1}{\gamma_t}\Sigma_{xR,t}^{-1}E_t[xR_{t+1}]
+=
+\frac{\Sigma_{xR,t}^{-1}E_t[xR_{t+1}]}
+{\mathbf{1}'\Sigma_{xR,t}^{-1}E_t[xR_{t+1}]},\\[4pt]
+\Rightarrow\quad
+\gamma_{\max,t}
+=
+\mathbf{1}'\Sigma_{xR,t}^{-1}E_t[xR_{t+1}]
+=
+\frac{E_t[xR_{\max,t+1}]}
+{\operatorname{Var}_t(xR_{\max,t+1})}
+\end{gathered}
+\]
+
 
 \subsection*{1 (d)}
 We construct the max-sharpe ratio using $R_m$ and $J$ hedging strategies as follows:
@@ -180,7 +237,7 @@ Since $\operatorname{Var}_t(xR_{m,t+1})=\sigma^2_{m,t}$, $\operatorname{Var}_t[x
 0&0&\cdots&\sigma^2_{\epsilon,J,t}
 \end{pmatrix}\qquad (J+1)\times(J+1).
 \]
-Equation (1.7) gives the max-sharpe portfolio weight written as:
+Equation (1.7) gives the max-Sharpe portfolio weight written as:
 \[
 \varpi_{\max,t}=\frac{\Sigma_{xR,t}^{-1}E_t[xR_{t+1}]}{\mathbf{1}'\Sigma_{xR,t}^{-1}E_t[xR_{t+1}]}
 \qquad\text{where }\mathbf{1}'\varpi_{\max,t}=1.
@@ -199,7 +256,7 @@ As a result, the market weight is given by:
 \[
 w_{m,t}=\frac{\mu_{m,t}/\sigma^2_{m,t}}{\mu_{m,t}/\sigma^2_{m,t}+\sum_{k=1}^J\alpha_{k,t}/\sigma^2_{\epsilon,k,t}}.
 \]
-the weight on hedging strategy $j$ is given by:
+The weight on hedging strategy $j$ is given by:
 \[
 w_{j,t}=\frac{\alpha_{j,t}/\sigma^2_{\epsilon,j,t}}{\mu_{m,t}/\sigma^2_{m,t}+\sum_{k=1}^J\alpha_{k,t}/\sigma^2_{\epsilon,k,t}}.
 \]
@@ -217,7 +274,7 @@ R_{\max,t+1}-R_{o,t+1}
 -\left(\underbrace{w_{m,t}+\sum_{k=1}^Jw_{k,t}}_{=1}-1\right)R_{o,t+1}\\
 &=w_{m,t}\cdot R_{m,t+1}+\sum_{k=1}^Jw_{k,t}\cdot R^H_{k,t+1}.
 \end{align*}
-Treating the hedging portfolio as a single asset available, we can write equation (1.15) as the maximum-sharpe portfolio:
+Treating the hedging portfolio as a single asset available, we can write equation (1.15) as the maximum-Sharpe portfolio:
 \[
 R_{\max,t+1}=(1-\pi_{H,t})\cdot R_{m,t+1}+\pi_{H,t}\cdot R^H_{t+1}.
 \]
@@ -259,11 +316,11 @@ SR_t(xR_{\max})&=\sqrt{\frac{\mu_{m,t}^2}{\sigma^2_{m,t}}+\frac{\alpha_{H,t}^2}{
 &=SR_t(xR_m)^2+\frac{\alpha_{H,t}^2}{\sigma^2_{\epsilon,H,t}}\\
 \Rightarrow\quad \frac{\alpha_{H,t}}{\sigma_{\epsilon,H,t}}&=\sqrt{SR_t(xR_{\max})^2-SR_t(xR_m)^2}.
 \end{align*}
-SDF theory tells us that an sdf that can price all $J$ non-redundant assets is linear in the max-Sharpe portfolio and can be written as:
+SDF theory tells us that an SDF that can price all $J$ non-redundant assets is linear in the max-Sharpe portfolio and can be written as:
 \[
 M^*_{t+1}=E_t[M^*]\cdot[a_t-xR_{\max,t+1}].
 \]
-Indeed, equation (1.15) gives us $R_m$ and $R^H$ as 2 portfolios that span the max-sharpe portfolio:
+Indeed, equation (1.15) gives us $R_m$ and $R^H$ as 2 portfolios that span the max-Sharpe portfolio:
 \[
 xR_{\max,t+1}=(1-\pi_{H,t})xR_{m,t+1}+\pi_{H,t}xR^H_{t+1}.
 \]
@@ -271,9 +328,9 @@ $xR^H_{t+1}$ is the hedging portfolio constructed by choosing $w^H_{j,t}$ that m
 \[
 SR_t[xR_{\max}]^2=SR_t[xR_m]^2+\left(\frac{\alpha_{H,t}}{\sigma_{\epsilon,H,t}}\right)^2.
 \]
-Thus, any asset with non-zero market model implied alpha ($\alpha_{H,t}$) implies that the market is not mean-variance efficient and adding $xR^H_{t+1}$ increases the max Sharpe ratio and allows the sdf to explain returns unspanned by the market.
+Thus, any asset with non-zero market model implied alpha ($\alpha_{H,t}$) demonstrates that the market is not mean-variance efficient and adding $xR^H_{t+1}$ increases the max-Sharpe ratio, allowing the SDF to explain returns unspanned by the market.
 
-Substituting equation (1.15) into the sdf equation, we have:
+Substituting equation (1.15) into the SDF equation, we have:
 \[
 M^*_{t+1}=E_t[M^*][a_t-(1-\pi_{H,t})xR_{m,t+1}-\pi_{H,t}xR^H_{t+1}].
 \]
