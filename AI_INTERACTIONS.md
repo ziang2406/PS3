@@ -83,3 +83,17 @@
 - Substantive suggestions — Use the market-only slope when identifying the Q1(d) analogue. No changes to the solution or empirical specification.
 - Assistance category — Economic reasoning review.
 - Grouped follow-ups — None.
+
+## Q1(e) — Spacing after the regression tables
+
+> [$tp](</Users/giangnguyenhoang/PhD_OSU/AP_Fall 26/PS3/.agents/skills/tp/SKILL.md>) fix the spacing between the tables and paragraph in 1e
+
+- Purpose — Improve the transition from the regression tables to the discussion paragraph.
+- Pre-interaction commit — `4177f4041b18104e65c8a048c8ee7a379031b6ac`.
+- Assistance — Added vertical space after the second table's notes, using the same spacing rule as between the tables. Rebuilt the PDF and checked the rendered positions on page 7.
+- Files inspected — `.agents/skills/tp/SKILL.md`, `solution.tex`, the compiled PDF and build log, and `AI_INTERACTIONS.md`.
+- Files directly modified — `solution.tex`, `solution.pdf`, and `AI_INTERACTIONS.md`.
+- Errors, omissions, or ambiguities — The PDF compiled with an overfull-line warning in an earlier Q1(e) paragraph outside the spacing edit.
+- Substantive suggestions — None.
+- Assistance category — Formatting.
+- Grouped follow-ups — None.
