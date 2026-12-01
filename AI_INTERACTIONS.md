@@ -111,3 +111,17 @@
 - Substantive suggestions — None. This was a transcription.
 - Assistance category — Formatting or translation.
 - Grouped follow-ups — None.
+
+## Q2(b) — Transcription clarification
+
+> please add a minus sign before the covariance term in question
+
+- Purpose — Resolve the open transcription question from Q2(b).
+- Pre-interaction commit — `ddd7e0a5a9a83acb3125cbacb4f3f2a07574f3cd`. An initial empty commit, `21bcf38`, preceded the snapshot of the current draft.
+- Assistance — Inserted the student-confirmed minus sign before the final covariance term in equation (5), removed the source comment requesting clarification, and rebuilt the PDF.
+- Files inspected — `solution.tex` and the Git working-tree status.
+- Files directly modified — `solution.tex`, `solution.pdf`, and `AI_INTERACTIONS.md`.
+- Errors, omissions, or ambiguities — The student resolved the missing operator.
+- Substantive suggestions — None.
+- Assistance category — Formatting or translation.
+- Grouped follow-ups — None. This clarification is recorded separately because the original entry was already committed.

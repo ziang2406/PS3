@@ -613,12 +613,11 @@ Since $r_{j,t+1}=r_{o,t+1}+xr_{j,t+1}$, we have:
 &=\operatorname{Var}_t[xr_{j,t+1}]+2\operatorname{Cov}_t(r_{o,t+1},xr_{j,t+1}).
 \end{align*}
 As a result, Equation (2.5) can be written as:
-% Confirm the operator before the final covariance term in the handwritten (5).
 \begin{align}
 E_t[xr_{j,t+1}]+0.5\operatorname{Var}_t[xr_{j,t+1}]
 &=\gamma\cdot\operatorname{Cov}_t(r_{w,t+1},xr_{j,t+1})\notag\\
 &\quad+(\gamma-1)\cdot\operatorname{Cov}_t(vw_{t+1},xr_{j,t+1})\notag\\
-&\quad\operatorname{Cov}_t(r_{o,t+1},xr_{j,t+1}).\tag{5}
+&\quad-\operatorname{Cov}_t(r_{o,t+1},xr_{j,t+1}).\tag{5}
 \end{align}
 Using the log-return approximation in Equation (2.6), we obtain the following term as all time-$t$ terms have their conditional covariance with $xr_{t+1}$ equal 0:
 \begin{align*}
