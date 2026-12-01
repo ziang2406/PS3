@@ -453,9 +453,247 @@ and HML.
 
 \section*{Question 2}
 \subsection*{2 (a)}
+The problem is
+\begin{align*}
+\log(V_t)&=\max_{\{C_t,\varpi_t\}}(1-\delta)\cdot\log(C_t)
++\frac{\delta}{1-\gamma}\cdot\log\bigl(E_t[V_{t+1}^{1-\gamma}]\bigr)\\
+\text{s.t.}\quad W_{t+1}&=R_{w,t+1}\cdot(W_t-C_t),\\
+R_{w,t+1}&=R_{o,t+1}+\varpi_t'xR_{t+1}.
+\end{align*}
+Differentiating the current consumption, we have:
+\[
+\frac{\partial}{\partial C_t}(1-\delta)\log C_t=\frac{1-\delta}{C_t}.
+\]
+Given that $V_{t+1}\equiv V(W_{t+1})$ and by assumption of homotheticity, which gives $V_t=(V_t/W_t)W_t$, we have:
+\begin{align*}
+\frac{\partial}{\partial C_t}\left[\frac{\delta}{1-\gamma}\log E_t[V_{t+1}^{1-\gamma}]\right]
+&=\frac{\delta}{1-\gamma}E_t[V_{t+1}^{1-\gamma}]^{-1}
+E_t\left[(1-\gamma)V_{t+1}^{-\gamma}\,\partial_W V(W_{t+1})
+\frac{\partial W_{t+1}}{\partial C_t}\right]\\
+&=-\delta E_t[V_{t+1}^{1-\gamma}]^{-1}
+E_t\left[V_{t+1}^{-\gamma}\cdot\frac{V_{t+1}}{W_{t+1}}\cdot R_{w,t+1}\right].
+\end{align*}
+Combining both derivatives, we have the F.O.C. w.r.t. $C_t$:
+\begin{align}
+\frac{1-\delta}{C_t}-\delta E_t[V_{t+1}^{1-\gamma}]^{-1}
+E_t\left[V_{t+1}^{-\gamma}\cdot\frac{V_{t+1}}{W_{t+1}}\cdot R_{w,t+1}\right]&=0\notag\\
+\Rightarrow\quad \frac{1-\delta}{C_t}
+&=\delta E_t[V_{t+1}^{1-\gamma}]^{-1}
+E_t\left[V_{t+1}^{-\gamma}\cdot\frac{V_{t+1}}{W_{t+1}}\cdot R_{w,t+1}\right].\tag{1}
+\end{align}
+Applying the envelop theorem to Equation (2.1) by differentiating both sides with $W_t$ and holding $C_t=C_t^*$ and $\varpi_t=\varpi_t^*$ fixed, we have:
+\begin{align}
+\partial_W\log V(W_t)&=\frac{\delta}{1-\gamma}E_t[V_{t+1}^{1-\gamma}]^{-1}
+E_t\left[(1-\gamma)V_{t+1}^{-\gamma}\cdot\frac{V_{t+1}}{W_{t+1}}\cdot R_{w,t+1}\right]\notag\\
+\Rightarrow\quad \frac{\partial_W V(W_t)}{V(W_t)}
+&=\delta E_t[V_{t+1}^{1-\gamma}]^{-1}
+E_t\left[V_{t+1}^{-\gamma}\cdot\frac{V_{t+1}}{W_{t+1}}\cdot R_{w,t+1}\right].\tag{2}
+\end{align}
+Combining (1) and (2) gives:
+\[
+\frac{\partial_W V(W_t)}{V(W_t)}=\frac{1-\delta}{C_t}.
+\]
+Again, the assumption of homotheticity gives:
+\begin{align}
+\frac{V_t}{W_t}&=(1-\delta)\frac{V_t}{C_t}\notag\\
+\Rightarrow\quad\frac{1}{W_t}&=\frac{1-\delta}{C_t}\notag\\
+\Rightarrow\quad C_t&=(1-\delta)\cdot W_t.\tag{2.2}
+\end{align}
+As a result, the budget constraint becomes:
+\begin{align}
+W_{t+1}&=R_{w,t+1}\cdot(W_t-C_t)\notag\\
+&=R_{w,t+1}\cdot\bigl(W_t-(1-\delta)W_t\bigr)\notag\\
+&=\delta\cdot R_{w,t+1}\cdot W_t.\tag{3}
+\end{align}
+The F.O.C. w.r.t. $\varpi_t$ is:
+\begin{align}
+\frac{\delta}{1-\gamma}E_t[V_{t+1}^{1-\gamma}]^{-1}
+E_t\left[(1-\gamma)V_{t+1}^{-\gamma}\cdot\frac{V_{t+1}}{W_{t+1}}
+\cdot(W_t-C_t)\cdot xR_{t+1}\right]&=0\notag\\
+\Rightarrow\quad E_t\left[V_{t+1}^{-\gamma}\cdot\frac{V_{t+1}}{W_{t+1}}\cdot xR_{t+1}\right]&=0\notag\\
+\Rightarrow\quad E_t\left[\frac{V_{t+1}^{1-\gamma}}{W_{t+1}}\cdot xR_{t+1}\right]&=0.\tag{4}
+\end{align}
+Define $vw_{t+1}=\log(V_{t+1}/W_{t+1})$, we have $V_{t+1}=W_{t+1}\cdot e^{vw_{t+1}}$. Thus, (4) becomes:
+\[
+E_t\left[W_{t+1}^{-\gamma}\cdot e^{(1-\gamma)\cdot vw_{t+1}}\cdot xR_{t+1}\right]=0.
+\]
+Plugging (3) into the equation, we have:
+\[
+(\delta\cdot W_t)^{-\gamma}\cdot
+E_t\left[R_{w,t+1}^{-\gamma}\cdot e^{(1-\gamma)\cdot vw_{t+1}}\cdot xR_{t+1}\right]=0.
+\]
+Define $r_{w,t+1}=\log(R_{w,t+1})$, we have:
+\begin{align*}
+E_t\left[e^{(1-\gamma)\cdot vw_{t+1}-\gamma\cdot r_{w,t+1}}\cdot xR_{t+1}\right]&=0\\
+\Rightarrow\quad E_t\left[e^{-\gamma\cdot r_{w,t}-(\gamma-1)\cdot vw_{t+1}}\cdot xR_{t+1}\right]&=0.
+\end{align*}
+Multiplying both sides with $e^{a_t}>0$, which is known at time $t$ and does not change the zero moment condition, we have:
+\[
+E_t[e^{m_{t+1}}\cdot xR_{t+1}]=0
+\quad\text{with}\quad m_{t+1}=a_t-\gamma\cdot r_{w,t+1}-(\gamma-1)vw_{t+1}.
+\]
+Since $xR_{j,t+1}=R_{j,t+1}-R_{o,t+1}$ for asset $j$, we have:
+\begin{align*}
+E_t[e^{m_{t+1}}\cdot(R_{j,t+1}-R_{o,t+1})]&=0\\
+\Rightarrow\quad E_t[e^{m_{t+1}}\cdot R_{j,t+1}]&=E_t[e^{m_{t+1}}\cdot R_{o,t+1}]\\
+\Rightarrow\quad E_t[e^{m_{t+1}+r_{j,t+1}}]&=E_t[e^{m_{t+1}+r_{o,t+1}}].
+\end{align*}
+Assuming that log returns and $vw_{t+1}$ are jointly normally distributed and using $E_t[e^X]=e^{E_t[X]+0.5\cdot\operatorname{Var}_t[X]}$ for normal $X$, we have:
+\[
+e^{E_t[m_{t+1}+r_{j,t+1}]+0.5\cdot\operatorname{Var}_t[m_{t+1}+r_{j,t+1}]}
+=e^{E_t[m_{t+1}+r_{o,t+1}]+0.5\cdot\operatorname{Var}_t[m_{t+1}+r_{o,t+1}]}.
+\]
+Taking log and cancelling $E_t[m_{t+1}]$ on both sides, we obtain:
+\begin{align*}
+&E_t[r_{j,t+1}-r_{o,t+1}]+0.5\bigl[\operatorname{Var}_t(m_{t+1}+r_{j,t+1})
+-\operatorname{Var}_t(m_{t+1}+r_{o,t+1})\bigr]=0\\
+\Rightarrow\quad
+&E_t[xr_{j,t+1}]+0.5\bigl[\operatorname{Var}_t(r_{j,t+1})-\operatorname{Var}_t(r_{o,t+1})
++2\bigl(\operatorname{Cov}_t(m_{t+1},r_{j,t+1})\\
+&\hspace{13em}-\operatorname{Cov}_t(m_{t+1},r_{o,t+1})\bigr)\bigr]=0\\
+\Rightarrow\quad
+&E_t[xr_{j,t+1}]+0.5\bigl[\operatorname{Var}_t(r_{j,t+1})-\operatorname{Var}_t(r_{o,t+1})\bigr]
++\operatorname{Cov}_t(m_{t+1},xr_{j,t+1})=0.
+\end{align*}
+Plugging Equation (2.4) into the above equation, we have:
+\begin{multline*}
+E_t[xr_{j,t+1}]+0.5\bigl[\operatorname{Var}_t(r_{j,t+1})-\operatorname{Var}_t(r_{o,t+1})\bigr]\\
+=\gamma\cdot\operatorname{Cov}_t(r_{w,t+1},xr_{j,t+1})
++(\gamma-1)\cdot\operatorname{Cov}_t(vw_{t+1},xr_{j,t+1}).
+\end{multline*}
+
 \subsection*{2 (b)}
+Since $r_{j,t+1}=r_{o,t+1}+xr_{j,t+1}$, we have:
+\begin{align*}
+\operatorname{Var}_t[r_{j,t+1}]&=\operatorname{Var}_t[r_{o,t+1}+xr_{j,t+1}]\\
+&=\operatorname{Var}_t[r_{o,t+1}]+\operatorname{Var}_t[xr_{j,t+1}]
++2\operatorname{Cov}_t(r_{o,t+1},xr_{j,t+1})\\
+\Rightarrow\quad\operatorname{Var}_t[r_{j,t+1}]-\operatorname{Var}_t[r_{o,t+1}]
+&=\operatorname{Var}_t[xr_{j,t+1}]+2\operatorname{Cov}_t(r_{o,t+1},xr_{j,t+1}).
+\end{align*}
+As a result, Equation (2.5) can be written as:
+% Confirm the operator before the final covariance term in the handwritten (5).
+\begin{align}
+E_t[xr_{j,t+1}]+0.5\operatorname{Var}_t[xr_{j,t+1}]
+&=\gamma\cdot\operatorname{Cov}_t(r_{w,t+1},xr_{j,t+1})\notag\\
+&\quad+(\gamma-1)\cdot\operatorname{Cov}_t(vw_{t+1},xr_{j,t+1})\notag\\
+&\quad\operatorname{Cov}_t(r_{o,t+1},xr_{j,t+1}).\tag{5}
+\end{align}
+Using the log-return approximation in Equation (2.6), we obtain the following term as all time-$t$ terms have their conditional covariance with $xr_{t+1}$ equal 0:
+\begin{align*}
+\operatorname{Cov}_t(r_{w,t+1},xr_{j,t+1})
+&\approx \operatorname{Cov}_t(r_{o,t+1}+\varpi_{w,t}'xr_{t+1},xr_{j,t+1})\\
+&=\operatorname{Cov}_t(r_{o,t+1},xr_{j,t+1})
++\varpi_{w,t}'\operatorname{Cov}_t(xr_{t+1},xr_{j,t+1}).
+\end{align*}
+Plugging this into (5), we have:
+\begin{multline*}
+E_t[xr_{j,t+1}]+0.5\operatorname{Var}_t[xr_{j,t+1}]
+=\gamma\cdot\varpi_{w,t}'\operatorname{Cov}_t(xr_{t+1},xr_{j,t+1})\\
++(\gamma-1)\bigl[\operatorname{Cov}_t(r_{o,t+1},xr_{j,t+1})
++\operatorname{Cov}_t(vw_{t+1},xr_{j,t+1})\bigr].
+\end{multline*}
+Stacking $j=1,\ldots,J$ equations, we have:
+\begin{align*}
+E_t[xr]+0.5\cdot\operatorname{diag}(\Sigma_{xr,t})
+&=\gamma\cdot\Sigma_{xr,t}\varpi_{w,t}
++(\gamma-1)\cdot\bigl(\operatorname{Cov}_t(vw,xr)+\operatorname{Cov}_t(r_o,xr)\bigr)\\
+\Rightarrow\quad \gamma\cdot\Sigma_{xr,t}\varpi_{w,t}
+&=E_t[xr]+0.5\cdot\operatorname{diag}(\Sigma_{xr,t})\\
+&\quad+(1-\gamma)\cdot\operatorname{Cov}_t[r_o,xr]+(1-\gamma)\cdot\operatorname{Cov}_t(vw,xr)\\
+\Rightarrow\quad \varpi_{w,t}
+&=(1/\gamma)\cdot\Sigma_{xr,t}^{-1}\cdot
+\bigl(E_t[xr]+0.5\cdot\operatorname{diag}(\Sigma_{xr,t})+(1-\gamma)\cdot\operatorname{Cov}_t[r_o,xr]\bigr)\\
+&\quad+(1/\gamma)\cdot(1-\gamma)\cdot\Sigma_{xr,t}^{-1}\cdot\operatorname{Cov}_t(vw,xr).
+\end{align*}
+The first term is known as myopic demand since it is the optimal allocation of an investor with one-period investment horizon. The second term contains $\operatorname{Cov}_t(vw,xr)$, which represents the additional demand of a long-term investor with Epstein-Zin value function and infinite investment horizon. In this case, the investor cares about hedging against changes in the investment opportunities ($vw$). Thus, the second term is the intertemporal hedging demand.
+
+When $\gamma>1$, the term $1/\gamma\cdot(1-\gamma)<0$. The term $\Sigma_{xr,t}^{-1}\cdot\operatorname{Cov}_t[vw,xr]$ is the vector of coefficient projection of $vw_{t+1}$ onto $xr_{t+1}$. Therefore, assets that help hedge against deteriorating $vw_{t+1}$ ($\Sigma_{xr,t}^{-1}\cdot\operatorname{Cov}_t[vw,xr]<0$) are desirable. Thus, investors will demand more of those assets, making $\varpi_{w,t}^{\mathrm{hedging}}>0$. In contrast, assets that help time the market ($\Sigma_{xr,t}^{-1}\cdot\operatorname{Cov}_t[vw,xr]>0$) are less desirable, pushing $\varpi_{w,t}^{\mathrm{hedging}}<0$.
+
 \subsection*{2 (c)}
+In equation (2.5), $R_{w,t+1}$ is the return of the optimal portfolio determined by $\varpi_{w,t}$ that was chosen by an Epstein-Zin utility maximizing investor. Indeed, Equation (2.5) is the condition for the portfolio choice at the optimum such that the expected excess return from holding more of asset $j$ exactly equates the marginal costs of systematic wealth and investment opportunity risks.
+
+Meanwhile, equation (2.8) assumes a representative investor and imposes market clearing. As a result, it is an equilibrium asset-pricing equation with $R_{w,t+1}$ being the aggregate market wealth portfolio return held by the representative investor.
+
 \subsection*{2 (d)}
+Since $R_{w,t+1}=e^{r_{w,t+1}}$, we can rewrite the Euler equation as
+$E_t[e^{m_{t+1}+r_{w,t+1}}]=1$. Under conditional normality ($X\sim N(\mu_t,\sigma_t^2)$) and using the lognormal moment ($E_t[e^X]=\exp(\mu_t+\frac12\sigma_t^2)$), we have:
+\[
+\exp\left(E_t[m_{t+1}+r_{w,t+1}]+\tfrac12\cdot\operatorname{Var}_t[m_{t+1}+r_{w,t+1}]\right)=1.
+\]
+Taking log of both sides:
+\begin{equation}\tag{6}
+E_t[m_{t+1}+r_{w,t+1}]+\tfrac12\operatorname{Var}_t[m_{t+1}+r_{w,t+1}]=0.
+\end{equation}
+Substituting equation (2.4), we have
+\begin{align*}
+m_{t+1}+r_{w,t+1}
+&=a_t-\gamma\cdot r_{w,t+1}-(\gamma-1)\cdot vw_{t+1}+r_{w,t+1}\\
+&=a_t-(\gamma-1)\cdot(r_{w,t+1}+vw_{t+1}).
+\end{align*}
+Plugging this equation into (6), we have:
+\begin{equation}\tag{7}
+a_t-(\gamma-1)\bigl[E_t(r_{w,t+1})+E_t(vw_{t+1})\bigr]
++\tfrac12(\gamma-1)^2\cdot\operatorname{Var}_t[r_{w,t+1}+vw_{t+1}]=0.
+\end{equation}
+We have:
+\begin{align*}
+r_{w,t+1}+vw_{t+1}&=\log\left(R_{w,t+1}\cdot\frac{V_{t+1}}{W_{t+1}}\right)\\
+&=\log\left(\frac{V_{t+1}}{W_t-C_t}\right)\\
+&=v_{t+1}-\log(W_t-C_t).
+\end{align*}
+Since $W_t-C_t$ is known at time $t$, we have:
+\begin{align*}
+\widetilde r_{w,t+1}+\widetilde{vw}_{t+1}&=\widetilde v_{t+1}\\
+\Rightarrow\quad\operatorname{Var}_t(r_{w,t+1}+vw_{t+1})&=\operatorname{Var}_t(v_{t+1}).
+\end{align*}
+Plugging this into (7) and rearranging:
+\[
+\frac{a_t}{\gamma-1}
+=E_t[r_{w,t+1}]+E_t[vw_{t+1}]-\tfrac12\cdot(\gamma-1)\cdot\operatorname{Var}_t(v_{t+1}).
+\]
+Plugging the formula for $a_t$, we have:
+\begin{align*}
+\frac{1}{\delta}\cdot[vw_t-\delta_0]
+&=E_t[r_{w,t+1}]+E_t[vw_{t+1}]-\tfrac12\cdot(\gamma-1)\cdot\operatorname{Var}_t(v_{t+1})\\
+\Rightarrow\quad vw_t
+&=\delta_0+\delta\cdot E_t[r_{w,t+1}]+\delta\cdot E_t[vw_{t+1}]
+-\tfrac12\cdot\delta\cdot(\gamma-1)\cdot\operatorname{Var}_t(v_{t+1}).
+\end{align*}
+Iterating this equation forward $H$ times, we have:
+\begin{align*}
+vw_t&=\delta_0\sum_{h=0}^{H-1}\delta^h
++E_t\left[\sum_{h=1}^{H}\delta^h\cdot r_{w,t+h}\right]+\delta^H E_t[vw_{t+H}]\\
+&\quad-\frac{\gamma-1}{2}E_t\left[\sum_{h=1}^{H}\delta^h\operatorname{Var}_{t+h-1}(v_{t+h})\right].
+\end{align*}
+Assuming no bubble condition such that $\lim_{H\to\infty}\delta^H E_t[vw_{t+H}]=0$, we have:
+\[
+vw_t=\frac{\delta_0}{1-\delta}+E_t\left[\sum_{h=1}^{\infty}\delta^h\cdot r_{w,t+h}\right]
+-\frac{\gamma-1}{2}E_t\left[\sum_{h=1}^{\infty}\delta^h\operatorname{Var}_{t+h-1}(v_{t+h})\right].
+\]
+Since constants do not create innovations, we have:
+\[
+\widetilde{vw}_t=
+\underbrace{(E_t-E_{t-1})\left[\sum_{h=1}^{\infty}\delta^h\cdot r_{w,t+h}\right]}_{N_{E,t}}
+-\frac{\gamma-1}{2}\cdot
+\underbrace{(E_t-E_{t-1})\left[\sum_{h=1}^{\infty}\delta^h\operatorname{Var}_{t+h-1}(v_{t+h})\right]}_{N_{V,t}}.
+\]
+Writing innovation in $vw_{t+1}$ as $\widetilde{vw}_{t+1}=vw_{t+1}-E_t[vw_{t+1}]$,
+we have $\operatorname{Cov}_t(vw_{t+1},xr_{j,t+1})=\operatorname{Cov}_t(\widetilde{vw}_{t+1},xr_{j,t+1})$ since $E_t[vw_{t+1}]$ is known at time $t$. Plugging equation (2.11) into the covariance term, we obtain:
+\begin{multline*}
+\operatorname{Cov}_t(\widetilde{vw}_{t+1},xr_{j,t+1})\\
+=\operatorname{Cov}_t(N_{E,t+1},xr_{j,t+1})
+-\frac{\gamma-1}{2}\cdot\operatorname{Cov}_t(N_{V,t+1},xr_{j,t+1}).
+\end{multline*}
+Subbing this into equation (2.8), we have the ICAPM equation using news:
+\begin{align*}
+E_t[xr_j]+0.5\cdot\bigl(\operatorname{Var}_t[r_j]-\operatorname{Var}_t[r_o]\bigr)
+&=\gamma\cdot\operatorname{Cov}_t(r_w,xr_j)\\
+&\quad+(\gamma-1)\operatorname{Cov}_t(N_E,xr_j)
++\frac{(\gamma-1)^2}{2}\operatorname{Cov}_t(N_V,xr_j).
+\end{align*}
+As a result, the ICAPM features 3 risk factors: $r_w$ for market risk, $N_E$ for reinvestment risk and $N_V$ for volatility risk. The latter two risk factors capture long run risks that affect the distribution of returns, or the investment opportunities.
+
 \subsection*{2 (e)}
 
 \section*{Question 3}
