@@ -613,11 +613,12 @@ Since $r_{j,t+1}=r_{o,t+1}+xr_{j,t+1}$, we have:
 &=\operatorname{Var}_t[xr_{j,t+1}]+2\operatorname{Cov}_t(r_{o,t+1},xr_{j,t+1}).
 \end{align*}
 As a result, Equation (2.5) can be written as:
+% Confirm the operator before the final covariance term in the handwritten (5).
 \begin{align}
 E_t[xr_{j,t+1}]+0.5\operatorname{Var}_t[xr_{j,t+1}]
 &=\gamma\cdot\operatorname{Cov}_t(r_{w,t+1},xr_{j,t+1})\notag\\
 &\quad+(\gamma-1)\cdot\operatorname{Cov}_t(vw_{t+1},xr_{j,t+1})\notag\\
-&\quad-\operatorname{Cov}_t(r_{o,t+1},xr_{j,t+1}).\tag{5}
+&\quad - \operatorname{Cov}_t(r_{o,t+1},xr_{j,t+1}).\tag{5}
 \end{align}
 Using the log-return approximation in Equation (2.6), we obtain the following term as all time-$t$ terms have their conditional covariance with $xr_{t+1}$ equal 0:
 \begin{align*}
@@ -634,7 +635,7 @@ E_t[xr_{j,t+1}]+0.5\operatorname{Var}_t[xr_{j,t+1}]
 +\operatorname{Cov}_t(vw_{t+1},xr_{j,t+1})\bigr].
 \end{multline*}
 Stacking $j=1,\ldots,J$ equations, we have:
-\begin{align*}
+\begin{flalign*}
 E_t[xr]+0.5\cdot\operatorname{diag}(\Sigma_{xr,t})
 &=\gamma\cdot\Sigma_{xr,t}\varpi_{w,t}
 +(\gamma-1)\cdot\bigl(\operatorname{Cov}_t(vw,xr)+\operatorname{Cov}_t(r_o,xr)\bigr)\\
@@ -645,15 +646,19 @@ E_t[xr]+0.5\cdot\operatorname{diag}(\Sigma_{xr,t})
 &=(1/\gamma)\cdot\Sigma_{xr,t}^{-1}\cdot
 \bigl(E_t[xr]+0.5\cdot\operatorname{diag}(\Sigma_{xr,t})+(1-\gamma)\cdot\operatorname{Cov}_t[r_o,xr]\bigr)\\
 &\quad+(1/\gamma)\cdot(1-\gamma)\cdot\Sigma_{xr,t}^{-1}\cdot\operatorname{Cov}_t(vw,xr).
-\end{align*}
+\end{flalign*}
+
 The first term is known as myopic demand since it is the optimal allocation of an investor with one-period investment horizon. The second term contains $\operatorname{Cov}_t(vw,xr)$, which represents the additional demand of a long-term investor with Epstein-Zin value function and infinite investment horizon. In this case, the investor cares about hedging against changes in the investment opportunities ($vw$). Thus, the second term is the intertemporal hedging demand.
 
 When $\gamma>1$, the term $1/\gamma\cdot(1-\gamma)<0$. The term $\Sigma_{xr,t}^{-1}\cdot\operatorname{Cov}_t[vw,xr]$ is the vector of coefficient projection of $vw_{t+1}$ onto $xr_{t+1}$. Therefore, assets that help hedge against deteriorating $vw_{t+1}$ ($\Sigma_{xr,t}^{-1}\cdot\operatorname{Cov}_t[vw,xr]<0$) are desirable. Thus, investors will demand more of those assets, making $\varpi_{w,t}^{\mathrm{hedging}}>0$. In contrast, assets that help time the market ($\Sigma_{xr,t}^{-1}\cdot\operatorname{Cov}_t[vw,xr]>0$) are less desirable, pushing $\varpi_{w,t}^{\mathrm{hedging}}<0$.
 
 \subsection*{2 (c)}
-In equation (2.5), $R_{w,t+1}$ is the return of the optimal portfolio determined by $\varpi_{w,t}$ that was chosen by an Epstein-Zin utility maximizing investor. Indeed, Equation (2.5) is the condition for the portfolio choice at the optimum such that the expected excess return from holding more of asset $j$ exactly equates the marginal costs of systematic wealth and investment opportunity risks.
-
-Meanwhile, equation (2.8) assumes a representative investor and imposes market clearing. As a result, it is an equilibrium asset-pricing equation with $R_{w,t+1}$ being the aggregate market wealth portfolio return held by the representative investor.
+In equation (2.5), $R_{w,t+1}$ is the return of the optimal portfolio 
+determined by $\varpi_{w,t}$ that was chosen by an Epstein-Zin utility 
+maximizing investor. Indeed, Equation (2.5) is the condition for the 
+portfolio choice at the optimum such that the expected excess return 
+from holding more of asset $j$ exactly equates the marginal costs of 
+systematic wealth and investment opportunity risks. Meanwhile, equation (2.8) assumes a representative investor and imposes market clearing. As a result, it is an equilibrium asset-pricing equation with $R_{w,t+1}$ being the aggregate market wealth portfolio return held by the representative investor.
 
 \subsection*{2 (d)}
 Since $R_{w,t+1}=e^{r_{w,t+1}}$, we can rewrite the Euler equation as
@@ -720,11 +725,14 @@ Since constants do not create innovations, we have:
 \]
 Writing innovation in $vw_{t+1}$ as $\widetilde{vw}_{t+1}=vw_{t+1}-E_t[vw_{t+1}]$,
 we have $\operatorname{Cov}_t(vw_{t+1},xr_{j,t+1})=\operatorname{Cov}_t(\widetilde{vw}_{t+1},xr_{j,t+1})$ since $E_t[vw_{t+1}]$ is known at time $t$. Plugging equation (2.11) into the covariance term, we obtain:
-\begin{multline*}
-\operatorname{Cov}_t(\widetilde{vw}_{t+1},xr_{j,t+1})\\
-=\operatorname{Cov}_t(N_{E,t+1},xr_{j,t+1})
--\frac{\gamma-1}{2}\cdot\operatorname{Cov}_t(N_{V,t+1},xr_{j,t+1}).
-\end{multline*}
+\begin{align*}
+\operatorname{Cov}_t(\widetilde{vw}_{t+1},xr_{j,t+1})
+&=
+\operatorname{Cov}_t(N_{E,t+1},xr_{j,t+1})
+-\frac{\gamma-1}{2}\cdot
+\operatorname{Cov}_t(N_{V,t+1},xr_{j,t+1}).
+\end{align*}
+
 Subbing this into equation (2.8), we have the ICAPM equation using news:
 \begin{align*}
 E_t[xr_j]+0.5\cdot\bigl(\operatorname{Var}_t[r_j]-\operatorname{Var}_t[r_o]\bigr)
