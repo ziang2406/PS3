@@ -743,8 +743,46 @@ E_t[xr_j]+0.5\cdot\bigl(\operatorname{Var}_t[r_j]-\operatorname{Var}_t[r_o]\bigr
 As a result, the ICAPM features 3 risk factors: $r_w$ for market risk, $N_E$ for reinvestment risk and $N_V$ for volatility risk. The latter two risk factors capture long run risks that affect the distribution of returns, or the investment opportunities.
 
 \subsection*{2 (e)}
+Define the linear SDF as $M_t = a_t - b_M r_{M,t} - b_E r_{E,t} - b_V r_{V,t}$. 
+Imposing normalization $E[M_{t+1}]=1$, the GMM moment conditions are:
+\[
+E[M_{t+1}-1]=0,\qquad E[M_{t+1}\cdot r_{m,t}] = E[M_{t+1}\cdot r_{E,t}] = E[M_{t+1}\cdot r_{V,t}] = 0          
+\]
 
-\section*{Question 3}
+Solving using identity-weighted GMM, we obtain the following estimates of the SDF parameters and their Newey--West standard errors and $t$-statistics:
+
+\addvspace{1.25\baselineskip}
+\noindent
+\begin{minipage}{\linewidth}
+\centering
+\textbf{ICAPM Factor Loadings from Linear SDF GMM}\par\medskip
+\begin{tabular}{lrrrrr}
+\toprule
+Parameter & Raw estimate & Monthly SD & Standardized & NW SE & NW $t$ \\
+\midrule
+$a$ & 1.031009 & -- & -- & 0.012873 & 80.090 \\
+$b_M$ & 4.311997 & 0.053523 & 0.230790 & 1.176628 & 3.665 \\
+$b_E$ & 4.806998 & 0.052512 & 0.252427 & 1.366568 & 3.518 \\
+$b_V$ & -3.332040 & 0.040858 & -0.136141 & 1.363388 & -2.444 \\
+\bottomrule
+\end{tabular}\par\smallskip
+{\footnotesize\raggedright\textit{Notes.} Sample: 1928-01 through 2024-12 ($T=1164$). Monthly factor returns are in decimals. Standardized loadings are $\widehat b$ times the factor's sample SD. The model uses identity-weighted GMM with $E[M_t]=1$. Newey--West standard errors and $t$-statistics use the Bartlett kernel with automatic lag selection (lag 8) and no prewhitening.\par}
+\end{minipage}
+\addvspace{1.25\baselineskip}
+\noindent
+
+Note: Since the GMM is just identified with 4 parameters and 4 moment conditions,
+we can also solve for a and b directly. Let $r_t = (r_{M,t}, r_{E,t}, r_{V,t})'$, 
+then $b = \Sigma_r^{-1} E[r_t]$ and $a = 1 + b' E[r_t]$.
+
+\addvspace{1.25\baselineskip}
+\noindent
+
+Similar to our discussion in part (c), the assumption of a representative investor and market clearing 
+($\varpi_{w,t} =\varpi_{m,t}$) allows us to write the SDF as $m_{t+1} = a_t - \gamma r_{w,t+1} - (\gamma-1) vw_{t+1}$. Then, similar to 
+part (d), we can substitute in the news decomposition of $vw_{t+1}$ to obtain the SDF in terms of the three risk factors:
+$m_{t+1} = a_t - \gamma \cdot r_{w,t+1} - (\gamma-1) \cdot N_{E,t+1} - \frac{(\gamma-1)^2}{2} \cdot N_{V,t+1}$. 
+
 \subsection*{3 (a)}
 \subsection*{3 (b)}
 \subsection*{3 (c)}
