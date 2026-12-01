@@ -738,7 +738,7 @@ Subbing this into equation (2.8), we have the ICAPM equation using news:
 E_t[xr_j]+0.5\cdot\bigl(\operatorname{Var}_t[r_j]-\operatorname{Var}_t[r_o]\bigr)
 &=\gamma\cdot\operatorname{Cov}_t(r_w,xr_j)\\
 &\quad+(\gamma-1)\operatorname{Cov}_t(N_E,xr_j)
-+\frac{(\gamma-1)^2}{2}\operatorname{Cov}_t(N_V,xr_j).
+-\frac{(\gamma-1)^2}{2}\operatorname{Cov}_t(N_V,xr_j).
 \end{align*}
 As a result, the ICAPM features 3 risk factors: $r_w$ for market risk, $N_E$ for reinvestment risk and $N_V$ for volatility risk. The latter two risk factors capture long run risks that affect the distribution of returns, or the investment opportunities.
 
@@ -779,9 +779,20 @@ then $b = \Sigma_r^{-1} E[r_t]$ and $a = 1 + b' E[r_t]$.
 \noindent
 
 Similar to our discussion in part (c), the assumption of a representative investor and market clearing 
-($\varpi_{w,t} =\varpi_{m,t}$) allows us to write the SDF as $m_{t+1} = a_t - \gamma r_{w,t+1} - (\gamma-1) vw_{t+1}$. Then, similar to 
+($\varpi_{w,t} =\varpi_{m,t}$) means that the investor's optimal portfolio is the market portfolio. This
+ allows us to write the SDF as $m_{t+1} = a_t - \gamma r_{w,t+1} - (\gamma-1) vw_{t+1}$. Then, similar to 
 part (d), we can substitute in the news decomposition of $vw_{t+1}$ to obtain the SDF in terms of the three risk factors:
-$m_{t+1} = a_t - \gamma \cdot r_{w,t+1} - (\gamma-1) \cdot N_{E,t+1} - \frac{(\gamma-1)^2}{2} \cdot N_{V,t+1}$. 
+$m_{t+1} = a_t - \gamma \cdot r_{w,t+1} - (\gamma-1) \cdot N_{E,t+1} + \frac{(\gamma-1)^2}{2} \cdot N_{V,t+1}$. 
+This provides a justification for the linear SDF specification in the GMM estimation, which
+uses the three risk factors $r_{M,t}$, $r_{E,t}$, and $r_{V,t}$ to capture market, reinvestment, and volatility risks.
+Comparing the signs of the $b$ coefficients across the two representations of the
+SDF, $b_M > 0$ corresponds to $\gamma$, $b_E>0$ corresponds to $(\gamma-1)$, 
+and $b_V < 0$ corresponds to $-(\gamma-1)^2/2$. The estimated signs are
+consistent with the underlying ICAPM model using bad news interpretation. 
+When $\gamma>1$, the model predicts $b_M>0$, $b_E>0$, and $b_V<0$ as bad
+news about the market, long-run expected returns ($N_E <0$), and long-run volatility 
+($N_V >0$) raises the SDF, indicating bad states with high marginal utility.
+
 
 \subsection*{3 (a)}
 \subsection*{3 (b)}

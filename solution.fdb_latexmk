@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1796101757.23154 "/Users/giangnguyenhoang/PhD_OSU/AP_Fall 26/PS3/solution.tex" "solution.pdf" "solution" 1796101757.60911 0
+["pdflatex"] 1796103578.66683 "/Users/giangnguyenhoang/PhD_OSU/AP_Fall 26/PS3/solution.tex" "solution.pdf" "solution" 1796103579.05177 0
   "/Users/giangnguyenhoang/Library/TinyTeX/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
   "/Users/giangnguyenhoang/Library/TinyTeX/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex8.tfm" 1246382020 988 bdf658c3bfc2d96d3c8b02cfc1c94c20 ""
   "/Users/giangnguyenhoang/Library/TinyTeX/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex9.tfm" 1246382020 996 a18840b13b499c08ac2de96a99eda4bc ""
@@ -110,10 +110,10 @@
   "/Users/giangnguyenhoang/Library/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1746650430 92955 ae79808b5639383910290f88733ff2d5 ""
   "/Users/giangnguyenhoang/Library/TinyTeX/texmf-var/web2c/pdftex/pdflatex.fmt" 1746650466 2166494 1e1f4fe34581a73b08fa2980df150ad4 ""
   "/Users/giangnguyenhoang/Library/TinyTeX/texmf.cnf" 1746650408.34688 708 85fd07691b6294ba94c59dbc62380410 ""
-  "/Users/giangnguyenhoang/PhD_OSU/AP_Fall 26/PS3/solution.tex" 1796101757.11692 33943 b7ce2237fe7e425e59dd2a86edfd9333 ""
-  "solution.aux" 1796101757.55007 163 1597a99f0f32d26a2360138cbcf204c3 "pdflatex"
-  "solution.out" 1796101757.4886 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
-  "solution.tex" 1796101757.11692 33943 b7ce2237fe7e425e59dd2a86edfd9333 ""
+  "/Users/giangnguyenhoang/PhD_OSU/AP_Fall 26/PS3/solution.tex" 1796103578.53583 34773 3931fcea80c8cb60d28f21bc1e7c2043 ""
+  "solution.aux" 1796103578.99177 163 1597a99f0f32d26a2360138cbcf204c3 "pdflatex"
+  "solution.out" 1796103578.92969 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+  "solution.tex" 1796103578.53583 34773 3931fcea80c8cb60d28f21bc1e7c2043 ""
   (generated)
   "solution.aux"
   "solution.log"
