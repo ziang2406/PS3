@@ -455,10 +455,24 @@ and HML.
 \subsection*{2 (a)}
 The problem is
 \begin{align*}
-\log(V_t)&=\max_{\{C_t,\varpi_t\}}(1-\delta)\cdot\log(C_t)
-+\frac{\delta}{1-\gamma}\cdot\log\bigl(E_t[V_{t+1}^{1-\gamma}]\bigr)\\
-\text{s.t.}\quad W_{t+1}&=R_{w,t+1}\cdot(W_t-C_t),\\
-R_{w,t+1}&=R_{o,t+1}+\varpi_t'xR_{t+1}.
+\log V_t
+&=
+\max_{\{C_t,\varpi_t\}}
+\left\{
+(1-\delta)\log C_t
++
+\frac{\delta}{1-\gamma}
+\log E_t\!\left[V_{t+1}^{\,1-\gamma}\right]
+\right\} \\
+\text{subject to}\qquad
+W_{t+1}
+&=
+R_{w,t+1}(W_t-C_t), \\
+R_{w,t+1}
+&=
+R_{o,t+1}
++
+\varpi_t^{\prime}xR_{t+1}.
 \end{align*}
 Differentiating the current consumption, we have:
 \[
@@ -478,7 +492,7 @@ Combining both derivatives, we have the F.O.C. w.r.t. $C_t$:
 \frac{1-\delta}{C_t}-\delta E_t[V_{t+1}^{1-\gamma}]^{-1}
 E_t\left[V_{t+1}^{-\gamma}\cdot\frac{V_{t+1}}{W_{t+1}}\cdot R_{w,t+1}\right]&=0\notag\\
 \Rightarrow\quad \frac{1-\delta}{C_t}
-&=\delta E_t[V_{t+1}^{1-\gamma}]^{-1}
+=\delta E_t[V_{t+1}^{1-\gamma}]^{-1}
 E_t\left[V_{t+1}^{-\gamma}\cdot\frac{V_{t+1}}{W_{t+1}}\cdot R_{w,t+1}\right].\tag{1}
 \end{align}
 Applying the envelop theorem to Equation (2.1) by differentiating both sides with $W_t$ and holding $C_t=C_t^*$ and $\varpi_t=\varpi_t^*$ fixed, we have:
@@ -533,28 +547,55 @@ E_t[e^{m_{t+1}}\cdot xR_{t+1}]=0
 \quad\text{with}\quad m_{t+1}=a_t-\gamma\cdot r_{w,t+1}-(\gamma-1)vw_{t+1}.
 \]
 Since $xR_{j,t+1}=R_{j,t+1}-R_{o,t+1}$ for asset $j$, we have:
-\begin{align*}
-E_t[e^{m_{t+1}}\cdot(R_{j,t+1}-R_{o,t+1})]&=0\\
-\Rightarrow\quad E_t[e^{m_{t+1}}\cdot R_{j,t+1}]&=E_t[e^{m_{t+1}}\cdot R_{o,t+1}]\\
-\Rightarrow\quad E_t[e^{m_{t+1}+r_{j,t+1}}]&=E_t[e^{m_{t+1}+r_{o,t+1}}].
-\end{align*}
+\begin{gather*}
+E_t\!\left[
+e^{m_{t+1}}
+\left(R_{j,t+1}-R_{o,t+1}\right)
+\right]=0 \\[4pt]
+\Longrightarrow\quad
+E_t\!\left[e^{m_{t+1}}R_{j,t+1}\right]
+=
+E_t\!\left[e^{m_{t+1}}R_{o,t+1}\right] \\[4pt]
+\Longrightarrow\quad
+E_t\!\left[e^{m_{t+1}+r_{j,t+1}}\right]
+=
+E_t\!\left[e^{m_{t+1}+r_{o,t+1}}\right].
+\end{gather*}
 Assuming that log returns and $vw_{t+1}$ are jointly normally distributed and using $E_t[e^X]=e^{E_t[X]+0.5\cdot\operatorname{Var}_t[X]}$ for normal $X$, we have:
 \[
 e^{E_t[m_{t+1}+r_{j,t+1}]+0.5\cdot\operatorname{Var}_t[m_{t+1}+r_{j,t+1}]}
 =e^{E_t[m_{t+1}+r_{o,t+1}]+0.5\cdot\operatorname{Var}_t[m_{t+1}+r_{o,t+1}]}.
 \]
 Taking log and cancelling $E_t[m_{t+1}]$ on both sides, we obtain:
-\begin{align*}
-&E_t[r_{j,t+1}-r_{o,t+1}]+0.5\bigl[\operatorname{Var}_t(m_{t+1}+r_{j,t+1})
--\operatorname{Var}_t(m_{t+1}+r_{o,t+1})\bigr]=0\\
-\Rightarrow\quad
-&E_t[xr_{j,t+1}]+0.5\bigl[\operatorname{Var}_t(r_{j,t+1})-\operatorname{Var}_t(r_{o,t+1})
-+2\bigl(\operatorname{Cov}_t(m_{t+1},r_{j,t+1})\\
-&\hspace{13em}-\operatorname{Cov}_t(m_{t+1},r_{o,t+1})\bigr)\bigr]=0\\
-\Rightarrow\quad
-&E_t[xr_{j,t+1}]+0.5\bigl[\operatorname{Var}_t(r_{j,t+1})-\operatorname{Var}_t(r_{o,t+1})\bigr]
+
+\begin{flalign*}
+&E_t[r_{j,t+1}-r_{o,t+1}]
++\frac{1}{2}\Bigl[
+\operatorname{Var}_t(m_{t+1}+r_{j,t+1})
+-\operatorname{Var}_t(m_{t+1}+r_{o,t+1})
+\Bigr]=0
+&&\\
+&\Longrightarrow\quad
+E_t[xr_{j,t+1}]
++\frac{1}{2}\Bigl[
+\operatorname{Var}_t(r_{j,t+1})
+-\operatorname{Var}_t(r_{o,t+1})
++2\bigl(
+\operatorname{Cov}_t(m_{t+1},r_{j,t+1})
+-\operatorname{Cov}_t(m_{t+1},r_{o,t+1})
+\bigr)
+\Bigr]=0
+&&\\
+&\Longrightarrow\quad
+E_t[xr_{j,t+1}]
++\frac{1}{2}\Bigl[
+\operatorname{Var}_t(r_{j,t+1})
+-\operatorname{Var}_t(r_{o,t+1})
+\Bigr]
 +\operatorname{Cov}_t(m_{t+1},xr_{j,t+1})=0.
-\end{align*}
+&&
+\end{flalign*}
+
 Plugging Equation (2.4) into the above equation, we have:
 \begin{multline*}
 E_t[xr_{j,t+1}]+0.5\bigl[\operatorname{Var}_t(r_{j,t+1})-\operatorname{Var}_t(r_{o,t+1})\bigr]\\
