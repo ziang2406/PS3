@@ -793,7 +793,7 @@ When $\gamma>1$, the model predicts $b_M>0$, $b_E>0$, and $b_V<0$ as bad
 news about the market, long-run expected returns ($N_E <0$), and long-run volatility 
 ($N_V >0$) raises the SDF, indicating bad states with high marginal utility.
 
-
+\section*{Question 3}
 \subsection*{3 (a)}
 The investor's problem is:
 \begin{align*}
@@ -823,7 +823,7 @@ Combining (1) and (2), we obtain:
 \]
 Hence, $\partial_W V(W_{t+1})=C_{t+1}^{-\gamma}$ also holds. Plugging these results into (2) and dividing both sides with $C_t^{-\gamma}$, we have:
 \[
-E_t\left[\underbrace{\delta\left(\frac{C_{t+1}}{C_t}\right)^{-\gamma}}_{M_{t+1}}
+E_t\left[\underbrace{\delta\left(\frac{C_{t+1}}{C_t}\right)^{-\gamma}}_{M_{t+1}} \cdot
 R_{w,t+1}\right]=1.
 \]
 Then, F.O.C. w.r.t. $\varpi_t$, we have:
@@ -833,10 +833,10 @@ Then, F.O.C. w.r.t. $\varpi_t$, we have:
 \end{align*}
 Plugging $\partial_W V(W_{t+1})=C_{t+1}^{-\gamma}$ and multiplying both sides with $1/C_t^{-\gamma}$, which is known at time $t$, we have:
 \[
-E_t\left[\underbrace{\delta\left(\frac{C_{t+1}}{C_t}\right)^{-\gamma}}_{M_{t+1}}
+E_t\left[\underbrace{\delta\left(\frac{C_{t+1}}{C_t}\right)^{-\gamma}}_{M_{t+1}} \cdot
 xR_{t+1}\right]=0.
 \]
-Equations (3.2) and (3.3) are the optimality conditions of a single investor given prices and return distribution. Assuming a representative investor, their optimal consumption and portfolio allocation is equal to the aggregate consumption and portfolio allocation in equilibrium. In the endowment economy, the aggregate consumption supply, $E_t$, is exogenous, thus yielding exogenous endowment growth ($\Delta e$). Market clearing then imposes $C_t=E_t$ and thus $\Delta c_{t+1}=\Delta e_{t+1}$. As a result, the equilibrium SDF is determined by exogenous aggregate endowment growth:
+Equations (3.2) and (3.3) are the optimality conditions of a single investor given prices and return distribution. Assuming a representative investor, their optimal consumption and portfolio allocation is equal to the aggregate consumption and portfolio allocation in equilibrium. In the Endowment Economy, the aggregate consumption supply, $E_t$, is exogenous, thus yielding exogenous endowment growth ($\Delta e$). Market clearing then imposes $C_t=E_t$ and thus $\Delta c_{t+1}=\Delta e_{t+1}$. As a result, the equilibrium SDF is determined by exogenous aggregate endowment growth:
 \[
 M_{t+1}=\delta(\Delta e_{t+1})^{-\gamma}.
 \]
@@ -891,8 +891,8 @@ E_t[xr_{e,t+1}]+0.5\operatorname{Var}_t(xr_{e,t+1})
 \]
 Substituting $m_{t+1}=\log(\delta)-\gamma\Delta c_{t+1}$, we have:
 \begin{align}
-E_t[xr_{e,t+1}]+0.5\operatorname{Var}_t(xr_{e,t+1})
-&=\gamma\operatorname{Cov}_t(\Delta c_{t+1},xr_{e,t+1})\tag{3.7}\\
+\gamma\operatorname{Cov}_t(\Delta c_{t+1},xr_{e,t+1})
+&=E_t[xr_{e,t+1}]+0.5\operatorname{Var}_t(xr_{e,t+1}) \tag{3.7}\\
 &=\log E_t[e^{xr_{e,t+1}}]\notag\\
 &=\log E_t[e^{r_{e,t+1}-r_{f,t}}]\notag\\
 &=\log E_t[R_{e,t+1}]-\log(R_{f,t})
@@ -944,30 +944,41 @@ V(W_t)=\max_{\{C_t,\varpi_t\}}
 \text{s.t.}\quad W_{t+1}=R_{w,t+1}(W_t-C_t),
 \qquad R_{w,t+1}=R_{o,t+1}+\varpi_t'xR_{t+1}.
 \end{align*}
-F.O.C. w.r.t. $C_t$:
-\begin{multline*}
+
+F.O.C. w.r.t. \(C_t\):
+\begin{equation}
+\small
 (1-\delta)C_t^{-1/\psi}V_t^{1/\psi}
-=\delta E_t[V_{t+1}^{1-\gamma}]^{\frac{\gamma-1/\psi}{1-\gamma}}
+=
+\delta E_t[V_{t+1}^{1-\gamma}]^{\frac{\gamma-1/\psi}{1-\gamma}}
 E_t[V_{t+1}^{-\gamma}\partial_WV_{t+1}R_{w,t+1}].
 \tag{4}
-\end{multline*}
+\end{equation}
+
 We have:
 \[
 (1-\delta)C_t^{1-1/\psi}
 +\delta E_t[V_{t+1}^{1-\gamma}]^{\frac{1-1/\psi}{1-\gamma}}
 =V(W_t)^{1-1/\psi}.
 \]
-The envelope theorem w.r.t. $W_t$, keeping $C_t=C_t^*$ and
-$\varpi_t=\varpi_t^*$, gives:
+
+The envelope theorem w.r.t. \(W_t\), keeping \(C_t=C_t^*\) and
+\(\varpi_t=\varpi_t^*\), gives:
 \begin{align*}
 \partial_W V_t
 &=\frac{1}{1-1/\psi}V(W_t)^{1/\psi}
-\delta\frac{1-1/\psi}{1-\gamma}E_t[V_{t+1}^{1-\gamma}]^{\frac{1-1/\psi}{1-\gamma}-1}\\
-&\qquad\cdot(1-\gamma)E_t[V_{t+1}^{-\gamma}\partial_WV_{t+1}R_{w,t+1}]\\
-&=V(W_t)^{1/\psi}\delta E_t[V_{t+1}^{1-\gamma}]^{\frac{\gamma-1/\psi}{1-\gamma}}
-E_t[V_{t+1}^{-\gamma}\partial_WV_{t+1}R_{w,t+1}]\\
+\delta\frac{1-1/\psi}{1-\gamma}
+E_t[V_{t+1}^{1-\gamma}]^{\frac{1-1/\psi}{1-\gamma}-1}
+(1-\gamma)E_t[V_{t+1}^{-\gamma}\partial_WV_{t+1}R_{w,t+1}]
+\\[4pt]
+&=V(W_t)^{1/\psi}\delta
+E_t[V_{t+1}^{1-\gamma}]^{\frac{\gamma-1/\psi}{1-\gamma}}
+E_t[V_{t+1}^{-\gamma}\partial_WV_{t+1}R_{w,t+1}]
+\\[4pt]
 &=(1-\delta)C_t^{-1/\psi}V(W_t)^{1/\psi}.
 \end{align*}
+
+
 Thus:
 \begin{equation}
 \partial_WV_t=(1-\delta)\left(\frac{V(W_t)}{C_t}\right)^{1/\psi}.\tag{5}
@@ -977,7 +988,7 @@ Plugging this result into the F.O.C. w.r.t. $C_t$ (4), cancelling $(1-\delta)$ o
 1=E_t\left[
 \underbrace{\delta\left(\frac{C_{t+1}}{C_t}\right)^{-1/\psi}
 \left(\frac{V_{t+1}}
-{E_t[V_{t+1}^{1-\gamma}]^{1/(1-\gamma)}}\right)^{-(\gamma-1/\psi)}}_{M_{t+1}}
+{E_t[V_{t+1}^{1-\gamma}]^{1/(1-\gamma)}}\right)^{-(\gamma-1/\psi)}}_{M_{t+1}} \cdot
 R_{w,t+1}\right].
 \]
 F.O.C. w.r.t. $\varpi_t$ is:
@@ -989,14 +1000,14 @@ Dividing out $(1-1/\psi)$ and $W_t-C_t$, and plugging (5) into the equation, we 
 \[
 \delta E_t[V_{t+1}^{1-\gamma}]^{\frac{\gamma-1/\psi}{1-\gamma}}
 E_t\left[V_{t+1}^{-\gamma}(1-\delta)
-\left(\frac{V(W_{t+1})}{C_{t+1}}\right)^{1/\psi}xR_{t+1}\right]=0.
+\left(\frac{V(W_{t+1})}{C_{t+1}}\right)^{1/\psi} \cdot xR_{t+1}\right]=0.
 \]
 Multiplying both sides with $C_t^{1/\psi}$ and dividing out $(1-\delta)$, we have:
 \[
 E_t\left[
 \underbrace{\delta\left(\frac{C_{t+1}}{C_t}\right)^{-1/\psi}
 \left(\frac{V_{t+1}}
-{E_t[V_{t+1}^{1-\gamma}]^{1/(1-\gamma)}}\right)^{-(\gamma-1/\psi)}}_{M_{t+1}}
+{E_t[V_{t+1}^{1-\gamma}]^{1/(1-\gamma)}}\right)^{-(\gamma-1/\psi)}}_{M_{t+1}} \cdot
 xR_{t+1}\right]=0.
 \]
 Thus, we have log-linear SDF:
