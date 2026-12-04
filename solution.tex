@@ -795,10 +795,478 @@ news about the market, long-run expected returns ($N_E <0$), and long-run volati
 
 
 \subsection*{3 (a)}
+The investor's problem is:
+\begin{align*}
+V(W_t)&=\max_{\{C_t,\varpi_t\}}\frac{C_t^{1-\gamma}}{1-\gamma}
++\delta E_t[V_{t+1}]\\
+\text{s.t.}\quad W_{t+1}&=R_{w,t+1}(W_t-C_t),\\
+R_{w,t+1}&=R_{o,t+1}+\varpi_t'xR_{t+1}.
+\end{align*}
+Substituting 2 constraints into the objective function, we have:
+\[
+V(W_t)=\max_{\{C_t,\varpi_t\}}\frac{C_t^{1-\gamma}}{1-\gamma}
++\delta E_t\left[V\left((R_{o,t+1}+\varpi_t'xR_{t+1})(W_t-C_t)\right)\right].
+\]
+Applying the envelope theorem by differentiating both sides with $W_t$:
+\begin{equation}
+\partial_W V(W_t)=\delta E_t[\partial_W V(W_{t+1})R_{w,t+1}].\tag{1}
+\end{equation}
+F.O.C. w.r.t. $C_t$ is:
+\begin{align*}
+C_t^{-\gamma}+\delta E_t[\partial_W V(W_{t+1})(-R_{o,t+1}-\varpi_t'xR_{t+1})]&=0\\
+\Rightarrow\quad
+\delta E_t[\partial_W V(W_{t+1})R_{w,t+1}]&=C_t^{-\gamma}.\tag{2}
+\end{align*}
+Combining (1) and (2), we obtain:
+\[
+\partial_W V(W_t)=C_t^{-\gamma}.
+\]
+Hence, $\partial_W V(W_{t+1})=C_{t+1}^{-\gamma}$ also holds. Plugging these results into (2) and dividing both sides with $C_t^{-\gamma}$, we have:
+\[
+E_t\left[\underbrace{\delta\left(\frac{C_{t+1}}{C_t}\right)^{-\gamma}}_{M_{t+1}}
+R_{w,t+1}\right]=1.
+\]
+Then, F.O.C. w.r.t. $\varpi_t$, we have:
+\begin{align*}
+(W_t-C_t)\delta E_t[\partial_W V(W_{t+1})xR_{t+1}]&=0\\
+\Rightarrow\quad E_t[\delta\partial_W V(W_{t+1})xR_{t+1}]&=0.
+\end{align*}
+Plugging $\partial_W V(W_{t+1})=C_{t+1}^{-\gamma}$ and multiplying both sides with $1/C_t^{-\gamma}$, which is known at time $t$, we have:
+\[
+E_t\left[\underbrace{\delta\left(\frac{C_{t+1}}{C_t}\right)^{-\gamma}}_{M_{t+1}}
+xR_{t+1}\right]=0.
+\]
+Equations (3.2) and (3.3) are the optimality conditions of a single investor given prices and return distribution. Assuming a representative investor, their optimal consumption and portfolio allocation is equal to the aggregate consumption and portfolio allocation in equilibrium. In the endowment economy, the aggregate consumption supply, $E_t$, is exogenous, thus yielding exogenous endowment growth ($\Delta e$). Market clearing then imposes $C_t=E_t$ and thus $\Delta c_{t+1}=\Delta e_{t+1}$. As a result, the equilibrium SDF is determined by exogenous aggregate endowment growth:
+\[
+M_{t+1}=\delta(\Delta e_{t+1})^{-\gamma}.
+\]
+The resulting Euler equation is then the asset-pricing equation of the canonical CCAPM model as it determines equilibrium prices and expected return.
+
 \subsection*{3 (b)}
+Rewriting $R_{f,t}=e^{r_{f,t}}$ and $R_{e,t+1}=e^{r_{e,t+1}}$, we have:
+\[
+E_t[e^{m_{t+1}+r_{f,t}}]=E_t[e^{m_{t+1}+r_{e,t+1}}]=1.
+\]
+Assuming log returns are jointly normally distributed (conditionally) and using
+$E_t[e^X]=\exp(E_t[X]+0.5\operatorname{Var}_t[X])$, we have:
+\[
+\exp\left(E_t[m_{t+1}]+E_t[r_{f,t}]
++0.5\operatorname{Var}_t[m_{t+1}+r_{f,t}]\right)=1.
+\]
+Since $r_{f,t}$ is known at time $t$, $E_t[r_{f,t}]=r_{f,t}$ and
+$\operatorname{Var}_t(r_{f,t})=0$. Taking log of both sides, we have:
+\begin{align}
+E_t[m_{t+1}]+r_{f,t}+0.5\operatorname{Var}_t[m_{t+1}]&=0\tag{3}\\
+\Rightarrow\quad r_{f,t}&=-E_t[m_{t+1}]-0.5\operatorname{Var}_t[m_{t+1}].
+\end{align}
+Substituting log-linear SDF $m_{t+1}=\log(\delta)-\gamma\Delta c_{t+1}$ with
+$\Delta c_{t+1}=\log(C_{t+1}/C_t)$, we have:
+\[
+r_{f,t}=-\log(\delta)+\gamma E_t[\Delta c_{t+1}]
+-0.5\gamma^2\operatorname{Var}_t[\Delta c_{t+1}].\tag{3.6}
+\]
+Similarly, applying the conditional joint normality assumption to the Euler equation for $R_{e,t+1}$, we have:
+\[
+E_t[m_{t+1}]+E_t[r_{e,t+1}]
++0.5\operatorname{Var}_t[m_{t+1}+r_{e,t+1}]=0.
+\]
+Subtracting (3) from the equation, we have:
+\begin{align*}
+E_t[r_{e,t+1}]-r_{f,t}
++0.5\bigl[\operatorname{Var}_t(m_{t+1}+r_{e,t+1})
+-\operatorname{Var}_t(m_{t+1})\bigr]&=0\\
+\Rightarrow\quad E_t[r_{e,t+1}]-r_{f,t}
++0.5\bigl[\operatorname{Var}_t(r_{e,t+1})
++2\operatorname{Cov}_t(m_{t+1},r_{e,t+1})\bigr]&=0.
+\end{align*}
+Define the log excess equity return $xr_{e,t+1}=r_{e,t+1}-r_{f,t}$. We have
+$E_t[xr_{e,t+1}]=E_t[r_{e,t+1}]-r_{f,t}$,
+$\operatorname{Var}_t(xr_{e,t+1})=\operatorname{Var}_t(r_{e,t+1})$, and
+$\operatorname{Cov}_t(m_{t+1},r_{e,t+1})
+=\operatorname{Cov}_t(m_{t+1},xr_{e,t+1})$ as $r_{f,t}$ is known at time $t$.
+As a result, we can rewrite the equation as:
+\[
+E_t[xr_{e,t+1}]+0.5\operatorname{Var}_t(xr_{e,t+1})
+=-\operatorname{Cov}_t(m_{t+1},xr_{e,t+1}).
+\]
+Substituting $m_{t+1}=\log(\delta)-\gamma\Delta c_{t+1}$, we have:
+\begin{align}
+E_t[xr_{e,t+1}]+0.5\operatorname{Var}_t(xr_{e,t+1})
+&=\gamma\operatorname{Cov}_t(\Delta c_{t+1},xr_{e,t+1})\tag{3.7}\\
+&=\log E_t[e^{xr_{e,t+1}}]\notag\\
+&=\log E_t[e^{r_{e,t+1}-r_{f,t}}]\notag\\
+&=\log E_t[R_{e,t+1}]-\log(R_{f,t})
+\approx E_t[R_e-R_f].\notag
+\end{align}
+Looking at Equation (3.6):
+\begin{itemize}
+\item A higher $\delta$, or a more patient investor, leads to a high demand for savings or risk-free assets. For demand to equal a fixed supply, $r_{f,t}$ needs to lower to decrease savings demand.
+\item A higher $E_t[\Delta c]$, or expected consumption growth, leads to investor having a low saving demand. Thus, $r_{f,t}$ rises to increase demand and match demand with fixed supply.
+\item A higher $\operatorname{Var}_t[\Delta c]$, or consumption growth volatility/risk, increases demand for savings. Thus, $r_{f,t}$ decreases to reduce savings demand to meet fixed supply.
+\end{itemize}
+Looking at Equation (3.7), assuming that
+$\operatorname{Cov}_t(\Delta c,xr_e)>0$:
+\begin{itemize}
+\item A higher $\gamma$ increases the equity premium holding
+$\operatorname{Cov}_t(\Delta c,xr_e)$ constant, as a more risk-averse investor requires more compensation to hold a risky asset.
+\item A higher $\operatorname{Cov}_t(\Delta c,xr_e)$ increases the equity premium holding $\gamma$ constant. Looking at the SDF equation
+$m_{t+1}=\log(\delta)-\gamma\Delta c_{t+1}$, the SDF is high when
+$\Delta c_t$ is low, which signals bad states, and
+$\operatorname{Cov}_t(m_{t+1},\Delta c_{t+1})<0$. If
+$\operatorname{Cov}_t(\Delta c,xr_e)>0$, equities deliver high returns when
+$\Delta c$ is high (good states) and low returns when $\Delta c$ is low
+(bad states). Hence, investors require a larger expected excess return to hold assets that provide poor insurance like equities in this case.
+\end{itemize}
+The Equity Premium Puzzle (Mehra, Prescott (1985)) arises as the data from Campbell (2017) shows that the equity premium $E[R_e-R_f]$ is large, while
+$\operatorname{Cov}(\Delta c,xr_e)$ is very small, thus requiring extremely high $\gamma$ or even negative $\gamma$ to match the LHS of Equation (3.7).
+
+In addition, from Module 1, the Excess Volatility Puzzle implies that
+$E_t[R]=E[R]$ does not hold as $\operatorname{Var}(P)>\operatorname{Var}(P^*)$, in which $P=E_t[P^*]$ in the data, thus implying that $E_t[R]$ or $E_t[xr_e]$ varies over time. Then, Campbell--Shiller present-value identity says that $dp_t$ variation mostly comes from $E_t[xr_e]$ variation. Yet, based on CCAPM's decomposition of $E_t[xr_e]$, $\operatorname{Cov}_t(\Delta c,xr_e)$ does not vary much as $\Delta c$ is smooth on average and $\gamma$ is constant, thus implying little variation in $E_t[xr_e]$. As a result, the canonical CCAPM cannot produce the level of volatility in $E_t[xr_e]$ that explains the volatility of $dp_t$.
+
 \subsection*{3 (c)}
+Looking at Equations (3.9) and (3.10), the disaster size $0<\ell<1$ and
+$\gamma>0$ gives $((1-\ell)^{-\gamma}-1)>0$. Hence,
+$DR_f(\gamma,\pi,\ell)>0$ and $DR_e(\gamma,\pi,\ell)>0$.
+\begin{itemize}
+\item Looking at Equation (3.8), a higher $DR_f(\gamma,\pi,\ell)$ leads investor to increase their precautionary saving demand relative to the canonical CCAPM. Thus, $r_{f,t}$ is lower to decrease savings demand and match fixed supply.
+\item Looking at Equation (3.9), assuming leverage equals 1 and that bonds are in zero net supply and there is no labor income, we have $C_t=D_t$ (consumption equals dividends). As a result, during a disaster,
+$D_{t+1}=(1-\ell)D_t$, suggesting that equity loses $\ell$ fraction. Hence, a higher $DR_e$ is a higher expected $\Delta c/\Delta d$ loss
+($\pi\cdot E[\ell]$) adjusted by the marginal utility effect
+$((1-\ell)^{-\gamma}-1)$. Given this knowledge, we see that equity delivers lower return relative to the canonical CCAPM, thus providing poor insurance in bad states when marginal utility is high. Thus, investor requires a higher expected excess return relative to the canonical CCAPM.
+\end{itemize}
+
 \subsection*{3 (d)}
+The investor's problem is:
+\begin{align*}
+V(W_t)=\max_{\{C_t,\varpi_t\}}
+\left((1-\delta)C_t^{1-1/\psi}
++\delta E_t[V_{t+1}^{1-\gamma}]^{\frac{1-1/\psi}{1-\gamma}}\right)^{\frac{1}{1-1/\psi}}\\
+\text{s.t.}\quad W_{t+1}=R_{w,t+1}(W_t-C_t),
+\qquad R_{w,t+1}=R_{o,t+1}+\varpi_t'xR_{t+1}.
+\end{align*}
+F.O.C. w.r.t. $C_t$:
+\begin{multline*}
+(1-\delta)C_t^{-1/\psi}V_t^{1/\psi}
+=\delta E_t[V_{t+1}^{1-\gamma}]^{\frac{\gamma-1/\psi}{1-\gamma}}
+E_t[V_{t+1}^{-\gamma}\partial_WV_{t+1}R_{w,t+1}].
+\tag{4}
+\end{multline*}
+We have:
+\[
+(1-\delta)C_t^{1-1/\psi}
++\delta E_t[V_{t+1}^{1-\gamma}]^{\frac{1-1/\psi}{1-\gamma}}
+=V(W_t)^{1-1/\psi}.
+\]
+The envelope theorem w.r.t. $W_t$, keeping $C_t=C_t^*$ and
+$\varpi_t=\varpi_t^*$, gives:
+\begin{align*}
+\partial_W V_t
+&=\frac{1}{1-1/\psi}V(W_t)^{1/\psi}
+\delta\frac{1-1/\psi}{1-\gamma}E_t[V_{t+1}^{1-\gamma}]^{\frac{1-1/\psi}{1-\gamma}-1}\\
+&\qquad\cdot(1-\gamma)E_t[V_{t+1}^{-\gamma}\partial_WV_{t+1}R_{w,t+1}]\\
+&=V(W_t)^{1/\psi}\delta E_t[V_{t+1}^{1-\gamma}]^{\frac{\gamma-1/\psi}{1-\gamma}}
+E_t[V_{t+1}^{-\gamma}\partial_WV_{t+1}R_{w,t+1}]\\
+&=(1-\delta)C_t^{-1/\psi}V(W_t)^{1/\psi}.
+\end{align*}
+Thus:
+\begin{equation}
+\partial_WV_t=(1-\delta)\left(\frac{V(W_t)}{C_t}\right)^{1/\psi}.\tag{5}
+\end{equation}
+Plugging this result into the F.O.C. w.r.t. $C_t$ (4), cancelling $(1-\delta)$ out, and multiplying $C_t^{1/\psi}$ on both sides, we have:
+\[
+1=E_t\left[
+\underbrace{\delta\left(\frac{C_{t+1}}{C_t}\right)^{-1/\psi}
+\left(\frac{V_{t+1}}
+{E_t[V_{t+1}^{1-\gamma}]^{1/(1-\gamma)}}\right)^{-(\gamma-1/\psi)}}_{M_{t+1}}
+R_{w,t+1}\right].
+\]
+F.O.C. w.r.t. $\varpi_t$ is:
+\[
+\delta\frac{1-1/\psi}{1-\gamma}E_t[V_{t+1}^{1-\gamma}]^{\frac{\gamma-1/\psi}{1-\gamma}}
+E_t[(1-\gamma)V_{t+1}^{-\gamma}\partial_WV_{t+1}(W_t-C_t)xR_{t+1}]=0.
+\]
+Dividing out $(1-1/\psi)$ and $W_t-C_t$, and plugging (5) into the equation, we have:
+\[
+\delta E_t[V_{t+1}^{1-\gamma}]^{\frac{\gamma-1/\psi}{1-\gamma}}
+E_t\left[V_{t+1}^{-\gamma}(1-\delta)
+\left(\frac{V(W_{t+1})}{C_{t+1}}\right)^{1/\psi}xR_{t+1}\right]=0.
+\]
+Multiplying both sides with $C_t^{1/\psi}$ and dividing out $(1-\delta)$, we have:
+\[
+E_t\left[
+\underbrace{\delta\left(\frac{C_{t+1}}{C_t}\right)^{-1/\psi}
+\left(\frac{V_{t+1}}
+{E_t[V_{t+1}^{1-\gamma}]^{1/(1-\gamma)}}\right)^{-(\gamma-1/\psi)}}_{M_{t+1}}
+xR_{t+1}\right]=0.
+\]
+Thus, we have log-linear SDF:
+\[
+m_{t+1}=\log(\delta)-(1/\psi)\Delta c_{t+1}
+-(\gamma-1/\psi)\left[\log(V_{t+1})
+-\frac{1}{1-\gamma}\log E_t[V_{t+1}^{1-\gamma}]\right].
+\]
+Define $v_{t+1}=\log(V_{t+1})$ and
+$v_{t+1}=c_{t+1}+vc_{t+1}$. Plugging it into $m_{t+1}$, we have:
+\begin{align*}
+m_{t+1}
+&=\log(\delta)+(\gamma-1/\psi)\frac{1}{1-\gamma}
+\log E_t[V_{t+1}^{1-\gamma}]-(1/\psi)\Delta c_{t+1}\\
+&\quad-(\gamma-1/\psi)(c_t+\Delta c_{t+1}+vc_{t+1})\\
+&=a_t^{(vc)}-\gamma\Delta c_{t+1}-(\gamma-1/\psi)vc_{t+1},
+\end{align*}
+where
+\[
+a_t^{(vc)}=\log(\delta)+(\gamma-1/\psi)
+\left[\frac{1}{1-\gamma}\log E_t[V_{t+1}^{1-\gamma}]-c_t\right].
+\]
+When $\gamma=1/\psi$, $M_{t+1}$ in the Epstein--Zin CCAPM is equal to
+$M_{t+1}$ in the canonical (power utility) CCAPM.
+
+Starting from Equation (3.13) and assuming conditional joint normality of
+$m_{t+1}$ and $r_{e,t+1}$, we have:
+\begin{equation}
+0=E_t[m_{t+1}]+E_t[r_{e,t+1}]
++\tfrac12\operatorname{Var}_t(m_{t+1})
++\tfrac12\operatorname{Var}_t(r_{e,t+1})
++\operatorname{Cov}_t(m_{t+1},r_{e,t+1}).\tag{6}
+\end{equation}
+Subtracting Equation (3.14) from (3.13), we have:
+\begin{align*}
+E_t[e^{m_{t+1}}(R_{w,t+1}-xR_{t+1})]&=1\\
+\Rightarrow\quad E_t[e^{m_{t+1}}R_{o,t+1}]&=1.
+\end{align*}
+Assuming that a risk-free asset exists, under conditional joint normality, we have:
+\[
+E_t[e^{m_{t+1}+r_{f,t}}]=1
+\Rightarrow
+E_t[m_{t+1}]+r_{f,t}+\tfrac12\operatorname{Var}_t(m_{t+1})=0.\tag{7}
+\]
+Combining (6) and (7) and cancelling $E_t[m_{t+1}]$ and
+$\operatorname{Var}_t(m_{t+1})$, we have:
+\[
+E_t[r_{e,t+1}]-r_{f,t}+\tfrac12\operatorname{Var}_t(r_{e,t+1})
+=-\operatorname{Cov}_t(m_{t+1},r_{e,t+1}).
+\]
+Plugging Equation (3.15), we have:
+\[
+E_t[r_{e,t+1}]-r_{f,t}+\tfrac12\operatorname{Var}_t(r_{e,t+1})
+=\gamma\operatorname{Cov}_t(\Delta c_t,r_{e,t+1})
++(\gamma-1/\psi)\operatorname{Cov}_t(vc_{t+1},r_{e,t+1}).\tag{8}
+\]
+Applying Equation (3.16) into (3.15), we have the shock to $m_{t+1}$ written as:
+\[
+\widetilde m_{t+1}
+=-\gamma\widetilde{\Delta c}_{t+1}
+-(\gamma-1/\psi)N_{\Delta c,t+1}
++\frac12(\gamma-1/\psi)(\gamma-1)N_{V,t+1}.
+\]
+If $\gamma>1/\psi$ and $\gamma>1$, negative $N_{\Delta c,t+1}$ reflects bad news and increases $m_{t+1}$, while positive $N_{V,t+1}$ reflects bad news. As a result, LRR model signifies bad states that not only involve little variation in current consumption but also changes in lifetime consumption prospects. Having shown that $m_{t+1}$ prices long-run risk, we now need to show the covariance between $m_{t+1}$, or $vc_{t+1}$ more specifically, and $r_{e,t+1}$.
+
+Based on the budget constraint
+$W_{t+1}=R_{w,t+1}(W_t-C_t)$, we can solve for $R_{w,t+1}$ and write it as:
+\[
+R_{w,t+1}=\frac{C_t}{W_t-C_t}\cdot\frac{C_{t+1}}{C_t}
+\cdot\frac{W_{t+1}}{C_{t+1}}.
+\]
+Taking logs, we have:
+\[
+r_{w,t+1}=crw_t+\Delta c_{t+1}-cw_{t+1}.
+\]
+Since $crw_t$ is known at time $t$, we have:
+\[
+\widetilde r_{w,t+1}=\widetilde{\Delta c}_{t+1}-\widetilde{cw}_{t+1}.
+\]
+Then, Epstein--Zin F.O.C. and envelope theorem result (5) gives:
+\[
+vw_t=\log(1-\delta)+\frac{1}{\psi}vc_t.\tag{9}
+\]
+Since $\frac{V_t}{C_t}=\frac{V_t/W_t}{C_t/W_t}$, we have
+$vc_t=vw_t-cw_t$. Plugging it into the above equation, we have:
+\begin{align*}
+vw_t&=\log(1-\delta)+\frac{1}{\psi}(vw_t-cw_t)\\
+\Rightarrow\quad cw_t&=\psi\log(1-\delta)+(1-\psi)vw_t.
+\end{align*}
+Rewriting the above equation in terms of $vc_t$, we have:
+\begin{align*}
+cw_t&=\psi\log(1-\delta)+(1-\psi)(vc_t+cw_t)\\
+\Rightarrow\quad \psi cw_t&=\psi\log(1-\delta)+(1-\psi)vc_t\\
+\Rightarrow\quad \widetilde{cw}_t&=(1/\psi-1)\widetilde{vc}_t.\tag{10}
+\end{align*}
+Combining (9) and (10), we have:
+\[
+\widetilde r_{w,t+1}
+=\widetilde{\Delta c}_{t+1}+(1-1/\psi)\widetilde{vc}_{t+1}.\tag{11}
+\]
+Since bonds are net zero supply and there is no labor income, we assume that
+$r_{w,t+1}=r_{e,t+1}$. When $\psi>1$, $(1-1/\psi)>0$. Hence, when $vc$ declines, $r_e$ declines. Thus, we show that
+$\operatorname{Cov}_t(vc,r_e)>0$.
+
+Plugging in the news decomposition of $\widetilde{vc}_{t+1}$, we have:
+\[
+\widetilde r_{e,t+1}
+=\widetilde{\Delta c}_{t+1}
++(1-1/\psi)N_{\Delta c,t+1}
++\tfrac12(\gamma-1)(1-1/\psi)N_{V,t+1}.
+\]
+Relative to the canonical CCAPM, the LRR model adds unexpected news about future consumption growth and news about future consumption volatility.
+
+Substituting (11) into (8), we have the equity risk premium:
+\begin{align*}
+E_t[r_{e,t+1}]-r_{f,t}+\tfrac12\operatorname{Var}_t(r_{e,t+1})
+&=\gamma\operatorname{Cov}_t(\Delta c_t,r_{e,t+1})\\
+&\quad+(\gamma-1/\psi)\operatorname{Cov}_t(vc_{t+1},\Delta c_{t+1})\\
+&\quad+(\gamma-1/\psi)(1-1/\psi)\operatorname{Var}_t(vc_{t+1}).
+\end{align*}
+If $\psi>1/\gamma$ and $\gamma>1$, then LRR effect is positive and increases the equity premium. Since $N_{\Delta c,t}$ and $N_{V,t}$ reflect long-run shocks, LRR model can generate a higher covariance with equity, making $\gamma$ estimate more reasonable.
+
 \subsection*{3 (e)}
+The investor's problem is:
+\begin{align*}
+V(W_t,H_t)&=\max_{\{C_t,\varpi_t\}}\frac{(C_t-H_t)^{1-\gamma}}{1-\gamma}
++\delta E_t[V_{t+1}]\\
+\text{s.t.}\quad W_{t+1}&=R_{w,t+1}(W_t-C_t),\\
+R_{w,t+1}&=R_{o,t+1}+\varpi_t'xR_{t+1}.
+\end{align*}
+Since habit is external, investor treats $H_t$ as exogenous when choosing $C_t$, giving
+$\partial H_t/\partial C_t=0$ and:
+\[
+\partial_Cu(C_t,H_t)=(C_t-H_t)^{-\gamma}.
+\]
+F.O.C. w.r.t. $C_t$ is:
+\begin{align}
+(C_t-H_t)^{-\gamma}
++\delta E_t[\partial_WV(W_{t+1},H_{t+1})(-R_{w,t+1})]&=0\notag\\
+\Rightarrow\quad
+(C_t-H_t)^{-\gamma}
+&=\delta E_t[\partial_WV(W_{t+1},H_{t+1})R_{w,t+1}].\tag{12}
+\end{align}
+F.O.C. w.r.t. $\varpi_t$ is:
+\begin{align}
+\delta E_t[\partial_WV(W_{t+1},H_{t+1})(W_t-C_t)xR_{t+1}]&=0\notag\\
+\Rightarrow\quad E_t[\partial_WV(W_{t+1},H_{t+1})xR_{t+1}]&=0.\tag{13}
+\end{align}
+Using the envelope theorem condition, we have:
+\[
+\partial_WV(W_t,H_t)=\delta E_t[\partial_WV(W_{t+1},H_{t+1})R_{w,t+1}].\tag{14}
+\]
+Combining (12) and (14), we have:
+\[
+\partial_WV(W_t,H_t)=(C_t-H_t)^{-\gamma}.
+\]
+Moving it one period ahead:
+\[
+\partial_WV(W_{t+1},H_{t+1})=(C_{t+1}-H_{t+1})^{-\gamma}.
+\]
+Substituting into (12), we have:
+\[
+(C_t-H_t)^{-\gamma}
+=\delta E_t[(C_{t+1}-H_{t+1})^{-\gamma}R_{w,t+1}]
+=E_t\left[\delta\left(\frac{C_{t+1}-H_{t+1}}{C_t-H_t}\right)^{-\gamma}
+R_{w,t+1}\right].
+\]
+Similarly, substituting the one-period-ahead envelope theorem into (13) and multiplying both sides with $\delta/(C_t-H_t)^{-\gamma}$, which is known at $t$, we have:
+\[
+E_t\left[\delta\left(\frac{C_{t+1}-H_{t+1}}{C_t-H_t}\right)^{-\gamma}
+xR_{t+1}\right]=0.
+\]
+Now that we have
+\[
+M_{t+1}=\delta\left(\frac{C_{t+1}-H_{t+1}}{C_t-H_t}\right)^{-\gamma},
+\]
+we can rewrite it using the surplus-consumption ratio. Define
+\[
+S_t=\frac{C_t-H_t}{C_t}.
+\]
+Therefore, we have $C_t-H_t=C_tS_t$ and
+$C_{t+1}-H_{t+1}=C_{t+1}S_{t+1}$. Then, we can rewrite $M_{t+1}$ as:
+\[
+M_{t+1}=\delta\left(\frac{C_{t+1}S_{t+1}}{C_tS_t}\right)^{-\gamma}.
+\]
+Taking logs of both sides, we have:
+\[
+m_{t+1}=\log(\delta)-\gamma(\Delta c_{t+1}+\Delta s_{t+1}).
+\]
+Using Campbell and Cochrane (1999) habit CCAPM specification, we have:
+\[
+\Delta c_{t+1}=g+\widetilde{\Delta c}_{t+1},
+\qquad
+\widetilde{\Delta c}_{t+1}\overset{iid}{\sim}N(0,\sigma_c^2).\tag{14}
+\]
+Looking at Equation (3.21), $\bar s$ is the steady state or unconditional mean of
+$s_t$ when consumption growth equals its mean $E_t[\Delta c_{t+1}]$, or $g$. We can then write $\Delta s_{t+1}$ as:
+\begin{align}
+\Delta s_{t+1}
+&=s_{t+1}-s_t\notag\\
+&=(1-\phi)\bar s+\phi s_t+\lambda(s_t)\widetilde{\Delta c}_{t+1}-s_t\notag\\
+&=(1-\phi)\bar s-(1-\phi)s_t+\lambda(s_t)\widetilde{\Delta c}_{t+1}\notag\\
+&=(1-\phi)(\bar s-s_t)+\lambda(s_t)\widetilde{\Delta c}_{t+1}.\tag{15}
+\end{align}
+Substituting (14) and (15) into $m_{t+1}$, we have:
+\begin{align*}
+m_{t+1}
+&=\log(\delta)-\gamma\left[g+\widetilde{\Delta c}_{t+1}
++(1-\phi)(\bar s-s_t)+\lambda(s_t)\widetilde{\Delta c}_{t+1}\right]\\
+&=\log(\delta)-\gamma g-\gamma(1-\phi)(\bar s-s_t)
+-\gamma(1+\lambda(s_t))\widetilde{\Delta c}_{t+1}\\
+&=a_t^{(CC)}-\gamma_t\widetilde{\Delta c}_{t+1},
+\end{align*}
+where
+\[
+a_t^{(CC)}=\log(\delta)-\gamma g-\gamma(1-\phi)(\bar s-s_t).
+\]
+Combining both Euler equations (3.18) and (3.19), we have
+\[
+E_t[M_{t+1}R_{e,t+1}]=1.
+\]
+Assuming $m_{t+1}+r_{e,t+1}$ is conditionally normal, applying
+$\log E_t[e^X]=E_t[X]+\frac12\operatorname{Var}_t(X)$, we have:
+\begin{align*}
+0&=E_t[m_{t+1}+r_{e,t+1}]
++\tfrac12\operatorname{Var}_t[m_{t+1}+r_{e,t+1}]\\
+&=E_t[m_{t+1}]+E_t[r_{e,t+1}]
++\tfrac12\operatorname{Var}_t[m_{t+1}]
++\tfrac12\operatorname{Var}_t[r_{e,t+1}]
++\operatorname{Cov}_t[m_{t+1},r_{e,t+1}]\\
+\end{align*}
+\begin{multline*}
+\log E_t[e^{r_{e,t+1}}]+E_t[m_{t+1}]
++\tfrac12\operatorname{Var}_t[m_{t+1}]\\
+=-\operatorname{Cov}_t(m_{t+1},r_{e,t+1}).
+\tag{16}
+\end{multline*}
+Using the Euler equation for a risk-free asset (assuming that it exists), we have:
+\[
+E_t[M_{t+1}]R_{f,t}=1.
+\]
+Taking logs of both sides, we have:
+\[
+r_{f,t}=-\log E_t[e^{m_{t+1}}]
+=-E_t[m_{t+1}]-\tfrac12\operatorname{Var}_t[m_{t+1}].
+\]
+Plugging it into (16), we have:
+\[
+\log E_t[R_{e,t+1}]-r_{f,t}
+=-\operatorname{Cov}_t(m_{t+1},r_{e,t+1}).
+\]
+Plugging in Equation (3.22), we have:
+\begin{align*}
+\log E_t[R_{e,t+1}]-r_{f,t}
+&=-\operatorname{Cov}_t(a_t^{(CC)}
+-\gamma_t\widetilde{\Delta c}_{t+1},r_{e,t+1})\\
+&=\gamma_t\operatorname{Cov}_t(\widetilde{\Delta c}_{t+1},r_{e,t+1})\\
+&=\gamma(1+\lambda(s_t))
+\operatorname{Cov}_t(\widetilde{\Delta c}_{t+1},r_{e,t+1}).
+\end{align*}
+Compared to the canonical CCAPM, which writes
+$\log(E_t[R_e])-r_{f,t}
+=\gamma\operatorname{Cov}_t(\Delta c_{t+1},r_{e,t+1})$, the habit model has a time-varying RRA, which moves with $s_t$. Campbell and Cochrane specifies $\lambda(s_t)$ as
+\[
+\lambda(s_t)=\frac{1}{\bar S}\sqrt{1-2(s_t-\bar s)}-1,
+\qquad
+\bar S=\sigma_c\sqrt{\frac{\gamma}{1-\phi}}.
+\]
+When $S_t$ is low, $s_t$ is low and consumption is close to habit, leading to investor being more risk-averse in bad states and requiring a higher equity premium. This time variation in the equity premium drives variations in $dp_t$, causing equity prices and return to be more volatile than can be explained by smooth dividend growth. Therefore, even though
+$\operatorname{Cov}_t(\Delta c_{t+1},r_{e,t+1})$ does not vary much as consumption is smooth, the habit model explains excess equity volatility through time-varying risk aversion and equity premium.
 
 \section*{Question 4}
 \subsection*{4 (a)}
