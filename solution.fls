@@ -202,6 +202,11 @@ INPUT ./figures/4a_PD.png
 INPUT ./figures/4a_PD.png
 INPUT ./figures/4a_PD.png
 INPUT ./figures/4a_PD.png
+INPUT ./figures/4b_returns.pdf
+INPUT ./figures/4b_returns.pdf
+INPUT ./figures/4b_returns.pdf
+INPUT ./figures/4b_returns.pdf
+INPUT ./figures/4b_returns.pdf
 INPUT solution.aux
 INPUT ./solution.out
 INPUT ./solution.out

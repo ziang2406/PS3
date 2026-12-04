@@ -1310,6 +1310,25 @@ the pricing equation (4.1) to update the $P/D$ function until convergence. At co
     \label{fig:q4a}
 \end{figure}
 \subsection*{4 (b)}
+I use the converged monthly $PD(s)$ function from Question 4a and, for every state
+$s$, I calculate the next-period states using Equation (3.21) at the same Gauss–Hermite quadrature nodes. 
+I then interpolate the $PD(s')$ function to get the next-period $P/D$ ratios and calculate the next-period 
+returns using Equation (4.6). I then calculate the constant risk-free rate using Equation (4.8) before
+annualizing both monthly log returns and plotting them against $S=e^s$ as follows:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/4b_returns.pdf}
+    \label{fig:q4b}
+\end{figure}
+
+Looking at the plot, expected equity returns are very high when surplus consumption is low. As explained, 
+when surplus consumption is low, investor consume close to habit and is more risk-averse, 
+thus requiring a higher equity premium. As $S$ rises, consumption moves farther above habit, 
+effective risk aversion falls, and expected equity returns decline. 
+Meanwhile, the risk-free rate remains constant by construction as chosen by 
+Campbell and Cochrane (1999). At very high S, expected equity returns fall
+below $r_f$. 
 
 \subsection*{4 (c)}
 
