@@ -163,13 +163,16 @@ validation_relative_reported <- max(
 )
 outside_weight_reported <- max(base$outside_weight[reported_region])
 
-output <- data.frame(s = base$grid, S = exp(base$grid), PD = base$pd)
+output <- data.frame(s = base$grid, S = exp(base$grid),
+                     PD = base$pd / 12)
 write.csv(output, "figures/4a_PD.csv", row.names = FALSE)
 
-pdf("figures/4a_PD.pdf", width = 7.2, height = 5.2)
+png("figures/4a_PD.png", width = 7.2, height = 5.2,
+    units = "in", res = 300)
 plot(output$S, output$PD, type = "l", lwd = 2, col = "#1F5A7A",
-     xlab = expression(S == e^s), ylab = expression(P/D),
-     main = "Campbell-Cochrane Price-Dividend Ratio")
+     xlab = expression(S == e^s),
+     ylab = "P/D (annual dividend denominator)",
+     main = "Campbell-Cochrane Annualized Price-Dividend Ratio")
 abline(v = S_bar, lty = 2, col = "gray45")
 legend("topright", legend = c(expression(PD(S)), expression(bar(S))),
        col = c("#1F5A7A", "gray45"), lty = c(1, 2), lwd = c(2, 1),
@@ -190,7 +193,10 @@ report_run <- function(label, result) {
 
 report_run("Base", base)
 report_run("Validation", validation)
-cat(sprintf("PD range: [%0.8f, %0.8f]\n", min(base$pd), max(base$pd)))
+cat(sprintf("Monthly-denominator PD range: [%0.8f, %0.8f]\n",
+            min(base$pd), max(base$pd)))
+cat(sprintf("Annual-denominator PD range: [%0.8f, %0.8f]\n",
+            min(output$PD), max(output$PD)))
 cat(sprintf("Validation max absolute difference: %.6e\n",
             validation_absolute))
 cat(sprintf("Validation max relative difference: %.6e\n",
