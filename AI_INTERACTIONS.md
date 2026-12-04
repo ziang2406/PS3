@@ -84,6 +84,20 @@
 - Assistance category — Economic reasoning review.
 - Grouped follow-ups — None.
 
+## Q3(e) — Interpretation of steady-state log surplus
+
+> [$tp](</Users/giangnguyenhoang/PhD_OSU/AP_Fall 26/PS3/.agents/skills/tp/SKILL.md>) for question 3e, s_bar denotes the steady state value of consumption surplus when there's no growth. Is that correct?
+
+- Purpose — Check the student's interpretation of the habit-model parameter bar s.
+- Pre-interaction commit — `1bd8f114787b11976ea3906f5085ad12434ee791`.
+- Assistance — Clarified that bar s is the steady-state or unconditional mean of the log surplus-to-consumption ratio. At bar s and with zero consumption-growth innovation, the log surplus remains at bar s even though consumption continues to grow at its mean rate g.
+- Files inspected — `materials/BUSFIN 8200 - Module 5 (print version).pdf`, `.agents/skills/tp/SKILL.md`, and `AI_INTERACTIONS.md`.
+- Files directly modified — `AI_INTERACTIONS.md`.
+- Errors, omissions, or ambiguities — The phrase no growth confuses zero total consumption growth with a zero innovation around mean consumption growth.
+- Substantive suggestions — State no consumption-growth shock, or consumption growth at its mean g, rather than no growth.
+- Assistance category — Economic reasoning review.
+- Grouped follow-ups — None.
+
 ## Module 5 — Disaster-size distribution check
 
 > [$tp](</Users/giangnguyenhoang/PhD_OSU/AP_Fall 26/PS3/.agents/skills/tp/SKILL.md>) for the constant risk CCAPM with power utility model specification, l is iid and follow normal distribution?
