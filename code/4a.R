@@ -174,7 +174,7 @@ plot(output$S, output$PD, type = "l", lwd = 2, col = "#1F5A7A",
      ylab = "P/D (annual dividend denominator)",
      main = "Campbell-Cochrane Annualized Price-Dividend Ratio")
 abline(v = S_bar, lty = 2, col = "gray45")
-legend("topright", legend = c(expression(PD(S)), expression(bar(S))),
+legend("topleft", legend = c(expression(PD(S)), expression(bar(S))),
        col = c("#1F5A7A", "gray45"), lty = c(1, 2), lwd = c(2, 1),
        bty = "n")
 dev.off()

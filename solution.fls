@@ -197,6 +197,11 @@ INPUT /Users/giangnguyenhoang/Library/TinyTeX/texmf-dist/fonts/tfm/public/amsfon
 INPUT /Users/giangnguyenhoang/Library/TinyTeX/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm5.tfm
 INPUT /Users/giangnguyenhoang/Library/TinyTeX/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm5.tfm
 INPUT /Users/giangnguyenhoang/Library/TinyTeX/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm5.tfm
+INPUT ./figures/4a_PD.png
+INPUT ./figures/4a_PD.png
+INPUT ./figures/4a_PD.png
+INPUT ./figures/4a_PD.png
+INPUT ./figures/4a_PD.png
 INPUT solution.aux
 INPUT ./solution.out
 INPUT ./solution.out

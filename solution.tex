@@ -1281,6 +1281,21 @@ $\operatorname{Cov}_t(\Delta c_{t+1},r_{e,t+1})$ does not vary much as consumpti
 
 \section*{Question 4}
 \subsection*{4 (a)}
+I first construct a grid for the log surplus-consumption ratio $s$ 
+and use two-dimensional Gauss–Hermite quadrature to approximate 
+the expectation over the jointly normal consumption and dividend shocks. 
+I then choose an initial positive guess $PD^{(0)}(s)$ and repeatedly apply
+the pricing equation (4.1) to update the $P/D$ function until convergence. At convergence,
+ $PD^{(k+1)}(s) \approx PD^{(k)}(s)$. Finally, I divide the monthly-dividend 
+ $P/D$ ratio by 12 for comparison with the conventional annual-dividend ratio 
+ and plot it against \(S=e^s\) as follows: 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/4a_PD.png}
+    \label{fig:q4a}
+\end{figure}
+
 \subsection*{4 (b)}
 \subsection*{4 (c)}
 
