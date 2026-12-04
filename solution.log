@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.5.7)  4 DEC 2026 17:08
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.5.7)  4 DEC 2026 17:20
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -507,96 +507,126 @@ l.811 \begin{equation}
                       
 
 [13]
+
+[14]
 pdfTeX warning (ext4): destination with the same identifier (name{equation.1}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.861 \end{align}
-                 
+l.953 \begin{equation}
+                      
+pdfTeX warning (ext4): destination with the same identifier (name{equation.1}) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.953 \begin{equation}
+                      
+pdfTeX warning (ext4): destination with the same identifier (name{equation.1}) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.953 \begin{equation}
+                      
+pdfTeX warning (ext4): destination with the same identifier (name{equation.1}) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.953 \begin{equation}
+                      
 
-[14]
-
-LaTeX Font Warning: Command \small invalid in math mode on input line 950.
+LaTeX Font Warning: Command \small invalid in math mode on input line 954.
 
 
 
 [15]
-LaTeX Font Info:    Calculating math sizes for size <> on input line 956.
+LaTeX Font Info:    Calculating math sizes for size <> on input line 960.
 
 
 LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <> not available
-(Font)              size <5> substituted on input line 956.
+(Font)              size <5> substituted on input line 960.
 
 
 LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <0.7> not available
-(Font)              size <5> substituted on input line 956.
+(Font)              size <5> substituted on input line 960.
 
 
 LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <0.5> not available
-(Font)              size <5> substituted on input line 956.
+(Font)              size <5> substituted on input line 960.
 
 
 LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <> not available
-(Font)              size <5> substituted on input line 956.
+(Font)              size <5> substituted on input line 960.
 
 
 LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <0.7> not available
-(Font)              size <5> substituted on input line 956.
+(Font)              size <5> substituted on input line 960.
 
 
 LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <0.5> not available
-(Font)              size <5> substituted on input line 956.
+(Font)              size <5> substituted on input line 960.
 
 
 LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <> not available
-(Font)              size <5> substituted on input line 956.
+(Font)              size <5> substituted on input line 960.
 
 
 LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <0.7> not available
-(Font)              size <5> substituted on input line 956.
+(Font)              size <5> substituted on input line 960.
 
 
 LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <0.5> not available
-(Font)              size <5> substituted on input line 956.
+(Font)              size <5> substituted on input line 960.
 
 
 LaTeX Font Warning: Font shape `OT1/cmr/bx/n' in size <> not available
-(Font)              size <5> substituted on input line 956.
+(Font)              size <5> substituted on input line 960.
 
 
 LaTeX Font Warning: Font shape `OT1/cmr/bx/n' in size <0.7> not available
-(Font)              size <5> substituted on input line 956.
+(Font)              size <5> substituted on input line 960.
 
 
 LaTeX Font Warning: Font shape `OT1/cmr/bx/n' in size <0.5> not available
-(Font)              size <5> substituted on input line 956.
+(Font)              size <5> substituted on input line 960.
 
 
+pdfTeX warning (ext4): destination with the same identifier (name{equation.1}) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.987 \begin{equation}
+                      
+pdfTeX warning (ext4): destination with the same identifier (name{equation.1}) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.987 \begin{equation}
+                      
+pdfTeX warning (ext4): destination with the same identifier (name{equation.1}) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.987 \begin{equation}
+                      
+pdfTeX warning (ext4): destination with the same identifier (name{equation.1}) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.987 \begin{equation}
+                      
 
-[16
-pdfTeX warning (ext4): destination with the same identifier (name{equation.2}) has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.1036 S
-        tarting from Equation (3.13) and assuming conditional joint normalit...]
-pdfTeX warning (ext4): destination with the same identifier (name{equation.2}) has been already used, duplicate ignored
+[16]
+pdfTeX warning (ext4): destination with the same identifier (name{equation.1}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.1038 \begin{equation}
+l.1042 \begin{equation}
                        
-pdfTeX warning (ext4): destination with the same identifier (name{equation.2}) has been already used, duplicate ignored
+pdfTeX warning (ext4): destination with the same identifier (name{equation.1}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.1038 \begin{equation}
+l.1042 \begin{equation}
                        
-pdfTeX warning (ext4): destination with the same identifier (name{equation.2}) has been already used, duplicate ignored
+pdfTeX warning (ext4): destination with the same identifier (name{equation.1}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.1038 \begin{equation}
+l.1042 \begin{equation}
                        
-pdfTeX warning (ext4): destination with the same identifier (name{equation.2}) has been already used, duplicate ignored
+pdfTeX warning (ext4): destination with the same identifier (name{equation.1}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.1038 \begin{equation}
+l.1042 \begin{equation}
                        
 
 [17]
@@ -604,42 +634,42 @@ l.1038 \begin{equation}
 [18]
 
 [19]
-pdfTeX warning (ext4): destination with the same identifier (name{equation.2}) has been already used, duplicate ignored
+pdfTeX warning (ext4): destination with the same identifier (name{equation.1}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.1253 \begin{equation}
+l.1258 \begin{equation}
                        
-pdfTeX warning (ext4): destination with the same identifier (name{equation.2}) has been already used, duplicate ignored
+pdfTeX warning (ext4): destination with the same identifier (name{equation.1}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.1253 \begin{equation}
+l.1258 \begin{equation}
                        
-pdfTeX warning (ext4): destination with the same identifier (name{equation.2}) has been already used, duplicate ignored
+pdfTeX warning (ext4): destination with the same identifier (name{equation.1}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.1253 \begin{equation}
+l.1258 \begin{equation}
                        
-pdfTeX warning (ext4): destination with the same identifier (name{equation.2}) has been already used, duplicate ignored
+pdfTeX warning (ext4): destination with the same identifier (name{equation.1}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.1253 \begin{equation}
+l.1258 \begin{equation}
                        
-Overfull \hbox (24.76323pt too wide) in paragraph at lines 1298--1306
+Overfull \hbox (24.76323pt too wide) in paragraph at lines 1303--1311
 \OT1/cmr/m/n/10.95 I first con-struct a grid for the log surplus-consumption ra-tio $\OML/cmm/m/it/10.95 s$ \OT1/cmr/m/n/10.95 and use two-dimensional Gauss{Hermite
  []
 
-<figures/4a_PD.png, id=160, 2168.1pt x 1565.85pt>
+<figures/4a_PD.png, id=159, 2168.1pt x 1565.85pt>
 File: figures/4a_PD.png Graphic file (type png)
 <use figures/4a_PD.png>
-Package pdftex.def Info: figures/4a_PD.png  used on input line 1309.
+Package pdftex.def Info: figures/4a_PD.png  used on input line 1314.
 (pdftex.def)             Requested size: 362.37569pt x 261.69911pt.
 
 
 [20]
-<figures/4b_returns.pdf, id=169, 519.9425pt x 375.4025pt>
+<figures/4b_returns.pdf, id=168, 519.9425pt x 375.4025pt>
 File: figures/4b_returns.pdf Graphic file (type pdf)
 <use figures/4b_returns.pdf>
-Package pdftex.def Info: figures/4b_returns.pdf  used on input line 1321.
+Package pdftex.def Info: figures/4b_returns.pdf  used on input line 1326.
 (pdftex.def)             Requested size: 362.37569pt x 261.63432pt.
 
 
@@ -659,17 +689,17 @@ Package rerunfilecheck Info: File `solution.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 10608 strings out of 471589
- 162988 string characters out of 5519214
+ 10609 strings out of 471589
+ 163034 string characters out of 5519214
  570328 words of memory out of 5000000
- 36972 multiletter control sequences out of 15000+600000
+ 36974 multiletter control sequences out of 15000+600000
  642426 words of font info for 101 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 75i,16n,79p,708b,509s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,16n,79p,708b,507s stack positions out of 10000i,1000n,20000p,200000b,200000s
  </Users/giangnguyenhoang/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1095.600pk></Users/giangnguyenhoang/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></Users/giangnguyenhoang/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></Users/giangnguyenhoang/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></Users/giangnguyenhoang/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex9.pfb></Users/giangnguyenhoang/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></Users/giangnguyenhoang/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></Users/giangnguyenhoang/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></Users/giangnguyenhoang/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></Users/giangnguyenhoang/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></Users/giangnguyenhoang/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></Users/giangnguyenhoang/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></Users/giangnguyenhoang/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></Users/giangnguyenhoang/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></Users/giangnguyenhoang/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></Users/giangnguyenhoang/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></Users/giangnguyenhoang/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></Users/giangnguyenhoang/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></Users/giangnguyenhoang/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></Users/giangnguyenhoang/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></Users/giangnguyenhoang/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></Users/giangnguyenhoang/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></Users/giangnguyenhoang/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></Users/giangnguyenhoang/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></Users/giangnguyenhoang/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmti9.pfb></Users/giangnguyenhoang/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb>
-Output written on solution.pdf (22 pages, 498509 bytes).
+Output written on solution.pdf (22 pages, 498334 bytes).
 PDF statistics:
- 313 PDF objects out of 1000 (max. 8388607)
- 79 named destinations out of 1000 (max. 500000)
+ 311 PDF objects out of 1000 (max. 8388607)
+ 78 named destinations out of 1000 (max. 500000)
  11 words of extra memory for PDF output out of 10000 (max. 10000000)
 

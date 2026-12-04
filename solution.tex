@@ -855,10 +855,14 @@ $E_t[e^X]=\exp(E_t[X]+0.5\operatorname{Var}_t[X])$, we have:
 \]
 Since $r_{f,t}$ is known at time $t$, $E_t[r_{f,t}]=r_{f,t}$ and
 $\operatorname{Var}_t(r_{f,t})=0$. Taking log of both sides, we have:
-\begin{align}
-E_t[m_{t+1}]+r_{f,t}+0.5\operatorname{Var}_t[m_{t+1}]&=0\tag{3}\\
-\Rightarrow\quad r_{f,t}&=-E_t[m_{t+1}]-0.5\operatorname{Var}_t[m_{t+1}].
-\end{align}
+\begin{gather}
+E_t[m_{t+1}] + r_{f,t} + 0.5\operatorname{Var}_t[m_{t+1}]
+= 0, \tag{3}\\
+\Rightarrow\quad
+r_{f,t}
+= -E_t[m_{t+1}] - 0.5\operatorname{Var}_t[m_{t+1}]. \notag
+\end{gather}
+
 Substituting log-linear SDF $m_{t+1}=\log(\delta)-\gamma\Delta c_{t+1}$ with
 $\Delta c_{t+1}=\log(C_{t+1}/C_t)$, we have:
 \[
@@ -1081,9 +1085,9 @@ R_{w,t+1}=\frac{C_t}{W_t-C_t}\cdot\frac{C_{t+1}}{C_t}
 \]
 Taking logs, we have:
 \[
-r_{w,t+1}=crw_t+\Delta c_{t+1}-cw_{t+1}.
+r_{w,t+1}=cr_{w,t}+\Delta c_{t+1}-cw_{t+1}.
 \]
-Since $crw_t$ is known at time $t$, we have:
+Since $cr_{w,t}$ is known at time $t$, we have:
 \[
 \widetilde r_{w,t+1}=\widetilde{\Delta c}_{t+1}-\widetilde{cw}_{t+1}.
 \]
@@ -1146,19 +1150,20 @@ $\partial H_t/\partial C_t=0$ and:
 F.O.C. w.r.t. $C_t$ is:
 \begin{align}
 (C_t-H_t)^{-\gamma}
-+\delta E_t[\partial_WV(W_{t+1},H_{t+1})(-R_{w,t+1})]&=0\notag\\
++\delta \cdot E_t[\partial_WV(W_{t+1},H_{t+1})(-R_{w,t+1})]&=0\notag\\
 \Rightarrow\quad
 (C_t-H_t)^{-\gamma}
-&=\delta E_t[\partial_WV(W_{t+1},H_{t+1})R_{w,t+1}].\tag{12}
+=\delta \cdot E_t[\partial_WV(W_{t+1},H_{t+1})R_{w,t+1}].\tag{12}
 \end{align}
+
 F.O.C. w.r.t. $\varpi_t$ is:
 \begin{align}
-\delta E_t[\partial_WV(W_{t+1},H_{t+1})(W_t-C_t)xR_{t+1}]&=0\notag\\
+\delta \cdot E_t[\partial_WV(W_{t+1},H_{t+1})(W_t-C_t)xR_{t+1}]&=0\notag\\
 \Rightarrow\quad E_t[\partial_WV(W_{t+1},H_{t+1})xR_{t+1}]&=0.\tag{13}
 \end{align}
 Using the envelope theorem condition, we have:
 \[
-\partial_WV(W_t,H_t)=\delta E_t[\partial_WV(W_{t+1},H_{t+1})R_{w,t+1}].\tag{14}
+\partial_WV(W_t,H_t)=\delta \cdot E_t[\partial_WV(W_{t+1},H_{t+1})R_{w,t+1}].\tag{14}
 \]
 Combining (12) and (14), we have:
 \[
@@ -1171,7 +1176,7 @@ Moving it one period ahead:
 Substituting into (12), we have:
 \[
 (C_t-H_t)^{-\gamma}
-=\delta E_t[(C_{t+1}-H_{t+1})^{-\gamma}R_{w,t+1}]
+=\delta \cdot E_t[(C_{t+1}-H_{t+1})^{-\gamma}R_{w,t+1}]
 =E_t\left[\delta\left(\frac{C_{t+1}-H_{t+1}}{C_t-H_t}\right)^{-\gamma}
 R_{w,t+1}\right].
 \]
@@ -1201,7 +1206,7 @@ Using Campbell and Cochrane (1999) habit CCAPM specification, we have:
 \[
 \Delta c_{t+1}=g+\widetilde{\Delta c}_{t+1},
 \qquad
-\widetilde{\Delta c}_{t+1}\overset{iid}{\sim}N(0,\sigma_c^2).\tag{14}
+\widetilde{\Delta c}_{t+1}\overset{iid}{\sim}N(0,\sigma_c^2).\tag{15}
 \]
 Looking at Equation (3.21), $\bar s$ is the steady state or unconditional mean of
 $s_t$ when consumption growth equals its mean $E_t[\Delta c_{t+1}]$, or $g$. We can then write $\Delta s_{t+1}$ as:
@@ -1210,9 +1215,9 @@ $s_t$ when consumption growth equals its mean $E_t[\Delta c_{t+1}]$, or $g$. We 
 &=s_{t+1}-s_t\notag\\
 &=(1-\phi)\bar s+\phi s_t+\lambda(s_t)\widetilde{\Delta c}_{t+1}-s_t\notag\\
 &=(1-\phi)\bar s-(1-\phi)s_t+\lambda(s_t)\widetilde{\Delta c}_{t+1}\notag\\
-&=(1-\phi)(\bar s-s_t)+\lambda(s_t)\widetilde{\Delta c}_{t+1}.\tag{15}
+&=(1-\phi)(\bar s-s_t)+\lambda(s_t)\widetilde{\Delta c}_{t+1}.\tag{16}
 \end{align}
-Substituting (14) and (15) into $m_{t+1}$, we have:
+Substituting (15) and (16) into $m_{t+1}$, we have:
 \begin{align*}
 m_{t+1}
 &=\log(\delta)-\gamma\left[g+\widetilde{\Delta c}_{t+1}
@@ -1256,7 +1261,7 @@ E_t[m_{t+1}]
 +\tfrac12\operatorname{Var}_t[m_{t+1}]
 =
 -\operatorname{Cov}_t(m_{t+1},r_{e,t+1}).
-\tag{16}
+\tag{17}
 \end{equation}
 
 Using the Euler equation for a risk-free asset (assuming that it exists), we have:
@@ -1268,7 +1273,7 @@ Taking logs of both sides, we have:
 r_{f,t}=-\log E_t[e^{m_{t+1}}]
 =-E_t[m_{t+1}]-\tfrac12\operatorname{Var}_t[m_{t+1}].
 \]
-Plugging it into (16), we have:
+Plugging it into (17), we have:
 \[
 \log E_t[R_{e,t+1}]-r_{f,t}
 =-\operatorname{Cov}_t(m_{t+1},r_{e,t+1}).
@@ -1327,7 +1332,7 @@ when surplus consumption is low, investor consume close to habit and is more ris
 thus requiring a higher equity premium. As $S$ rises, consumption moves farther above habit, 
 effective risk aversion falls, and expected equity returns decline. 
 Meanwhile, the risk-free rate remains constant by construction as chosen by 
-Campbell and Cochrane (1999). At very high S, expected equity returns fall
+Campbell and Cochrane (1999). At very high $S$, expected equity returns fall
 below $r_f$. 
 
 \subsection*{4 (c)}
