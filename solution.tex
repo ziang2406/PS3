@@ -1229,22 +1229,36 @@ Combining both Euler equations (3.18) and (3.19), we have
 \[
 E_t[M_{t+1}R_{e,t+1}]=1.
 \]
-Assuming $m_{t+1}+r_{e,t+1}$ is conditionally normal, applying
-$\log E_t[e^X]=E_t[X]+\frac12\operatorname{Var}_t(X)$, we have:
-\begin{align*}
-0&=E_t[m_{t+1}+r_{e,t+1}]
-+\tfrac12\operatorname{Var}_t[m_{t+1}+r_{e,t+1}]\\
-&=E_t[m_{t+1}]+E_t[r_{e,t+1}]
+
+Assuming \(m_{t+1}+r_{e,t+1}\) is conditionally normal, applying
+\(\log E_t[e^X]=E_t[X]+\frac12\operatorname{Var}_t(X)\), we have:
+
+\begin{equation*}
+0
+=
+E_t[m_{t+1}+r_{e,t+1}]
++\tfrac12\operatorname{Var}_t[m_{t+1}+r_{e,t+1}].
+\end{equation*}
+
+\begin{equation*}
+0
+=
+E_t[m_{t+1}]
++E_t[r_{e,t+1}]
 +\tfrac12\operatorname{Var}_t[m_{t+1}]
 +\tfrac12\operatorname{Var}_t[r_{e,t+1}]
-+\operatorname{Cov}_t[m_{t+1},r_{e,t+1}]\\
-\end{align*}
-\begin{multline*}
-\log E_t[e^{r_{e,t+1}}]+E_t[m_{t+1}]
-+\tfrac12\operatorname{Var}_t[m_{t+1}]\\
-=-\operatorname{Cov}_t(m_{t+1},r_{e,t+1}).
++\operatorname{Cov}_t[m_{t+1},r_{e,t+1}].
+\end{equation*}
+
+\begin{equation}
+\log E_t[e^{r_{e,t+1}}]
++E_t[m_{t+1}]
++\tfrac12\operatorname{Var}_t[m_{t+1}]
+=
+-\operatorname{Cov}_t(m_{t+1},r_{e,t+1}).
 \tag{16}
-\end{multline*}
+\end{equation}
+
 Using the Euler equation for a risk-free asset (assuming that it exists), we have:
 \[
 E_t[M_{t+1}]R_{f,t}=1.
@@ -1295,8 +1309,8 @@ the pricing equation (4.1) to update the $P/D$ function until convergence. At co
     \includegraphics[width=0.8\textwidth]{figures/4a_PD.png}
     \label{fig:q4a}
 \end{figure}
-
 \subsection*{4 (b)}
+
 \subsection*{4 (c)}
 
 \end{document}
