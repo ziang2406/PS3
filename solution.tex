@@ -1336,5 +1336,31 @@ Campbell and Cochrane (1999). At very high $S$, expected equity returns fall
 below $r_f$. 
 
 \subsection*{4 (c)}
+I simulate 500,000 months of consumption and dividend growth, $\widetilde{\Delta c}_t$ and $\widetilde{\Delta d}_t$,
+using the calibrated volatilities and correlation from Campbell and Cochrane (1999). 
+Starting from $s_0=\bar{s}$, I recursively update the log surplus-consumption ratio
+using Equation (3.21) and calculate the next-period $P/D$ ratio using the converged $PD(s)$ function from Question 4a.
+Then, I calculate $\Delta d_t$,$ r_{e,t}$, and $r_{f,t}$ using Equations (4.11), (4.12), and (4.13). 
+Summing the monthly log returns within each year, I calculate the annual excess log returns and report the mean, volatility, and Sharpe ratio in Table \ref{tab:q4c-simulation} below:
+
+\begin{table}[H]
+\centering
+\caption{Simulated Annual Excess Log Return Moments}
+\label{tab:q4c-simulation}
+\begin{tabular}{l r}
+\hline
+Moment & Estimate \\
+\hline
+Mean annual excess return (\%) & 4.3413 \\
+Annual excess return volatility (\%) & 15.4380 \\
+Sharpe ratio & 0.2812 \\
+\hline
+\end{tabular}
+\begin{minipage}{0.78\textwidth}\footnotesize\textit{Notes:} Simulation uses 500,000 months, forming 41,666 complete non-overlapping 12-month blocks. Monthly log returns are summed within each year.\end{minipage}
+\end{table}
+
+According to Campbell and Cochrane (1999), the simulated results for dividend claims are 6.52\%, 20.0\%, and 0.33 respectively for the 
+mean annual excess return, annual excess return volatility, and Sharpe ratio. While my simulated results are slightly lower than those of the paper, 
+they still show that the habit model can generate a high equity premium with high return volatility thanks to time-varying risk aversion.
 
 \end{document}

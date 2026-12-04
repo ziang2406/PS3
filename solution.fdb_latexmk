@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1796422833.78157 "/Users/giangnguyenhoang/PhD_OSU/AP_Fall 26/PS3/solution.tex" "solution.pdf" "solution" 1796422834.40695 0
+["pdflatex"] 1796427794.66841 "/Users/giangnguyenhoang/PhD_OSU/AP_Fall 26/PS3/solution.tex" "solution.pdf" "solution" 1796427795.70615 0
   "/Users/giangnguyenhoang/Library/TinyTeX/texmf-dist/fonts/tfm/jknappen/ec/tcrm1095.tfm" 1136768653 1536 02c06700a42be0f5a28664c7273f82e7 ""
   "/Users/giangnguyenhoang/Library/TinyTeX/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
   "/Users/giangnguyenhoang/Library/TinyTeX/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex8.tfm" 1246382020 988 bdf658c3bfc2d96d3c8b02cfc1c94c20 ""
@@ -120,12 +120,12 @@
   "/Users/giangnguyenhoang/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1095.600pk" 1795122427.2764 12644 5f28c0e59690f41ef78dcd4f6dbaa98a ""
   "/Users/giangnguyenhoang/Library/TinyTeX/texmf-var/web2c/pdftex/pdflatex.fmt" 1746650466 2166494 1e1f4fe34581a73b08fa2980df150ad4 ""
   "/Users/giangnguyenhoang/Library/TinyTeX/texmf.cnf" 1746650408.34688 708 85fd07691b6294ba94c59dbc62380410 ""
-  "/Users/giangnguyenhoang/PhD_OSU/AP_Fall 26/PS3/solution.tex" 1796422833.63548 57689 23b1526c97d877deef094615d68b1be6 ""
-  "figures/4a_PD.png" 1796420961.93515 167728 b998f474ced5598c56b13a126afe347c ""
+  "/Users/giangnguyenhoang/PhD_OSU/AP_Fall 26/PS3/solution.tex" 1796427794.52765 59334 8c3feb1a1067a4483a0e87b0364d1fbc ""
+  "figures/4a_PD.png" 1796426581.71751 167728 b998f474ced5598c56b13a126afe347c ""
   "figures/4b_returns.pdf" 1796420962.0674 12436 7ce9bac8990a940684557215c4b22f7a ""
-  "solution.aux" 1796422834.30099 261 8256136c08d6e07a34de30a2d06c62b9 "pdflatex"
-  "solution.out" 1796422834.03029 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
-  "solution.tex" 1796422833.63548 57689 23b1526c97d877deef094615d68b1be6 ""
+  "solution.aux" 1796427795.58206 507 e8db6e4e90c6d0a0a788536f4236da18 "pdflatex"
+  "solution.out" 1796427795.06743 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+  "solution.tex" 1796427794.52765 59334 8c3feb1a1067a4483a0e87b0364d1fbc ""
   (generated)
   "solution.aux"
   "solution.log"
